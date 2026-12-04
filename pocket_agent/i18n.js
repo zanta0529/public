@@ -2,7 +2,7 @@ window.PA_I18N = {
     en: {
         "meta.title": "PocketAgent — Local AI Engineering Agent CLI with Zero API Key OAuth & Dual-Model Routing",
         "meta.desc":
-            "PocketAgent is a local-first Python AI agent CLI featuring ChatGPT Plus/Pro OAuth PKCE (no API key needed), 13+ model providers, Auto-Route dual-model routing, multi-agent orchestration, and zero-pollution enterprise governance.",
+            "PocketAgent is a local-first Python AI agent CLI featuring ChatGPT Plus/Pro OAuth PKCE (no API key needed), 13+ model providers, Auto-Route dual-model routing, multi-agent orchestration, and zero-pollution governance.",
         "nav.home_aria": "PocketAgent Home",
         "nav.aria": "Primary navigation",
         "nav.features": "Features",
@@ -17,8 +17,7 @@ window.PA_I18N = {
         "nav.menu_aria": "Open navigation menu",
 
         "hero.pill": "Open-Source · Python 3.14+ · Windows / macOS / Linux · MIT License",
-        "hero.title":
-            'Put an Enterprise AI Agent<br />Right in Your <span class="text-gradient">Pocket Terminal</span>',
+        "hero.title": 'Put an AI Agent<br />Right in Your <span class="text-gradient">Pocket Terminal</span>',
         "hero.sub":
             "<strong>Direct ChatGPT Plus/Pro OAuth PKCE (no API key needed)</strong>, plus 13 cloud &amp; local providers. Built with <strong>Auto-Route dual-model routing</strong>, background subagents, 9 bundled MCP servers, and a default-deny sandbox—fast, accurate, and zero project pollution.",
         "hero.cta_install": "Choose Install Method (Windows / macOS / Linux)",
@@ -41,7 +40,7 @@ window.PA_I18N = {
         "hl.4_label": "Clean workspace; logs & scratch isolated in ~/.pocket-agent/",
 
         "feat.eyebrow": "Core Capabilities",
-        "feat.title": "6 Key Advantages Built for Real-World & Enterprise Workflows",
+        "feat.title": "6 Key Advantages Built for Real-World & Solid Workflows",
         "feat.sub":
             "Beyond coding assistance—authentication security, cost control, cross-host diagnostics, and native document export in one cohesive CLI.",
         "feat.1_title": "No API Key Needed · 13 Model Tracks",
@@ -53,7 +52,7 @@ window.PA_I18N = {
         "feat.3_title": "Multi-Agent & Zero-Token Routing",
         "feat.3_desc":
             "Invoke <code>/&lt;name&gt;</code> directly at zero main-agent token cost; run <code>/parallel</code> Map-Reduce workflows; dispatch <code>/bg</code> read-only research (preview with <code>/jobs show</code>, inject with <code>/jobs collect</code>); plus <code>/schedule</code> timers and <code>/goal</code> discipline.",
-        "feat.4_title": "Enterprise Security & Zero Pollution",
+        "feat.4_title": "Workflow Security & Zero Pollution",
         "feat.4_desc":
             "Default-deny confirmation gate <code>[y | a | A | c | N]</code> for writes and shell commands; credentials protected in OS Keyring or JWE vault (no plaintext fallback); HMAC-SHA256 signed sessions; <code>/undo</code> diff restore &amp; Docker sandbox.",
         "feat.5_title": "Bundled MCP Ecosystem & Native Docs",
@@ -248,7 +247,7 @@ window.PA_I18N = {
         "ui.toast_copy_fail": "Copy failed; please select manually",
     },
     "zh-TW": {
-        "meta.title": "PocketAgent — 免 API Key、雙模型路由與企業級治理的本機 AI 代理 CLI",
+        "meta.title": "PocketAgent — 免 API Key、雙模型路由與安全治理的本機 AI 代理 CLI",
         "meta.desc":
             "PocketAgent 是為開發者與企業環境打造的本機 Python AI 代理 CLI：支援 ChatGPT OAuth PKCE 免 API Key 直連、13 種模型供應商、Auto-Route 雙模型路由、多代理協作與零污染沙盒。",
         "nav.home_aria": "PocketAgent 首頁",
@@ -265,7 +264,7 @@ window.PA_I18N = {
         "nav.menu_aria": "開啟導覽選單",
 
         "hero.pill": "Open-Source · Python 3.14+ · Windows / macOS / Linux · MIT License",
-        "hero.title": '把企業級 AI 工程代理<br />裝進你的 <span class="text-gradient">口袋終端機</span>',
+        "hero.title": '把 AI 工程代理<br />裝進你的 <span class="text-gradient">口袋終端機</span>',
         "hero.sub":
             "<strong>免 API Key 直連 ChatGPT Plus / Pro（OAuth PKCE）</strong>，同時整合 13 種雲端與本機模型。內建 <strong>Auto-Route 雙模型路由</strong>、多代理背景協作、9 款隨附 MCP 伺服器與 Default-Deny 安全沙盒，讓開發與維運快、準、零污染。",
         "hero.cta_install": "選擇安裝方式（Windows / macOS / Linux）",
@@ -298,7 +297,7 @@ window.PA_I18N = {
         "feat.3_title": "多代理協作與 Zero-Token 路由",
         "feat.3_desc":
             "輸入 <code>/&lt;name&gt;</code> 零主代理 Token 直派子代理；<code>/parallel</code> 平行 Map-Reduce 彙整；<code>/bg</code> 非阻塞背景唯讀研究搭配「先 <code>/jobs show</code> 預覽、再 <code>/jobs collect</code> 注入」；支援 <code>/schedule</code> 排程與 <code>/goal</code> 長期任務紀律。",
-        "feat.4_title": "企業級安全治理與零污染沙盒",
+        "feat.4_title": "安全治理與零污染沙盒",
         "feat.4_desc":
             "寫檔與 Shell 強制 Default-Deny 確認閘道 <code>[y | a | A | c | N]</code>；憑證存於 OS Keyring 或主密碼 JWE 加密庫（嚴禁明碼降級）；會話採 HMAC-SHA256 簽章；支援 <code>/undo</code> Diff 還原與 Docker 沙盒。",
         "feat.5_title": "MCP 生態與原生文件、檢索力",
