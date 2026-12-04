@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PocketAgent — Local AI Engineering Agent CLI with Zero API Key OAuth &amp; Dual-Model Routing</title>
+        <meta
+            name="description"
+            content="PocketAgent is a local-first Python AI agent CLI featuring ChatGPT Plus/Pro OAuth PKCE (no API key needed), 13+ model providers, Auto-Route dual-model routing, multi-agent orchestration, and zero-pollution enterprise governance."
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="ambient-glow" aria-hidden="true"></div>
+
+        <!-- ── Navbar ── -->
+        <header class="navbar">
+            <div class="container nav-inner">
+                <a href="#" class="brand" aria-label="PocketAgent Home" data-i18n-aria="nav.home_aria">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="#6366F1" />
+                        <path
+                            d="M9 11.5L14.5 16L9 20.5"
+                            stroke="#FFFFFF"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path d="M16.5 20.5H23" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" />
+                    </svg>
+                    <span>PocketAgent</span>
+                    <span class="brand-badge">CLI</span>
+                </a>
+
+                <nav id="nav-links" class="nav-links" aria-label="Primary navigation" data-i18n-aria="nav.aria">
+                    <a href="#features" data-i18n="nav.features">Features</a>
+                    <a href="#architecture" data-i18n="nav.architecture">Dual-Model Routing</a>
+                    <a href="#showcase" data-i18n="nav.showcase">Preview</a>
+                    <a href="#ecosystem" data-i18n="nav.ecosystem">Providers &amp; MCP</a>
+                    <a href="#install" data-i18n="nav.install">Install</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="nav.lang_aria">
+                        <button class="lang-opt active" type="button" data-lang="en" aria-pressed="true">EN</button>
+                        <button class="lang-opt" type="button" data-lang="zh-TW" aria-pressed="false">繁中</button>
+                    </div>
+                    <button
+                        id="theme-toggle"
+                        class="icon-btn"
+                        type="button"
+                        aria-label="Toggle light or dark theme"
+                        title="Toggle light/dark theme"
+                        data-i18n-aria="nav.theme_aria"
+                        data-i18n-title="nav.theme_title"
+                    >
+                        <svg
+                            id="icon-sun"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                            />
+                        </svg>
+                        <svg
+                            id="icon-moon"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            style="display: none"
+                        >
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+                    <a
+                        class="btn btn-sm btn-secondary"
+                        href="https://github.com/zanta0529/pocket-agent"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        GitHub
+                    </a>
+                    <a class="btn btn-sm btn-primary" href="#install" data-i18n="nav.install_cta">Install Now</a>
+                    <button
+                        id="nav-toggle"
+                        class="icon-btn nav-toggle"
+                        type="button"
+                        aria-label="Open navigation menu"
+                        data-i18n-aria="nav.menu_aria"
+                    >
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- ── Hero ── -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-center">
+                        <div class="pill-tag">
+                            <span class="pill-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero.pill"
+                                >Open-Source · Python 3.14+ · Windows / macOS / Linux · MIT License</span
+                            >
+                        </div>
+                        <h1 data-i18n-html="hero.title">
+                            Put an Enterprise AI Agent<br />
+                            Right in Your <span class="text-gradient">Pocket Terminal</span>
+                        </h1>
+                        <p class="hero-sub" data-i18n-html="hero.sub">
+                            <strong>Direct ChatGPT Plus/Pro OAuth PKCE (no API key needed)</strong>, plus 13 cloud &amp;
+                            local providers. Built with <strong>Auto-Route dual-model routing</strong>, background
+                            subagents, 9 bundled MCP servers, and a default-deny sandbox—fast, accurate, and zero
+                            project pollution.
+                        </p>
+
+                        <div class="hero-quick-cmd">
+                            <span class="cmd-prompt">$</span>
+                            <code id="hero-cmd">uv tool install git+https://github.com/zanta0529/pocket-agent</code>
+                            <button class="copy-btn" type="button" data-copy-target="hero-cmd" data-i18n="ui.copy">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="hero-cta">
+                            <a class="btn btn-primary" href="#install" data-i18n="hero.cta_install"
+                                >Choose Install Method (Windows / macOS / Linux)</a
+                            >
+                            <a
+                                class="btn btn-secondary"
+                                href="https://github.com/zanta0529/pocket-agent"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-i18n="hero.cta_github"
+                            >
+                                View Source on GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="terminal-frame">
+                        <div class="terminal-header">
+                            <div class="terminal-dots" aria-hidden="true">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <div class="terminal-title">pocket — PocketAgent Interactive CLI</div>
+                            <div class="terminal-title">AGENTS.md · Auto-Route · MCP</div>
+                        </div>
+                        <div class="shot-stage">
+                            <img
+                                src="assets/hero-cli-main.png"
+                                alt="PocketAgent interactive CLI showing workspace AGENTS.md, model switching, built-in tools, and MCP calls"
+                                data-i18n-alt="hero.shot_alt"
+                            />
+                            <div class="shot-placeholder">
+                                <span class="placeholder-badge" data-i18n="hero.shot_badge"
+                                    >Screenshot Slot #1 · assets/hero-cli-main.png</span
+                                >
+                                <h4 data-i18n="hero.shot_title">PocketAgent Interactive CLI in Action</h4>
+                                <p data-i18n-html="hero.shot_desc">
+                                    Capture a full terminal screenshot after running <code>pocket</code>, showing an
+                                    active conversation with tool/MCP calls and the live bottom toolbar (model,
+                                    reasoning effort, token usage).
+                                </p>
+                                <span class="placeholder-meta" data-i18n="hero.shot_meta"
+                                    >Recommended 16:9 ratio (e.g., 1600 × 900 px)</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Highlights Strip ── -->
+            <section class="highlights-strip" aria-label="Highlights">
+                <div class="container">
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-num" data-i18n="hl.1_num">13+</div>
+                            <div class="highlight-label" data-i18n="hl.1_label">
+                                Built-in model providers (including OAuth &amp; local Ollama)
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-num" data-i18n="hl.2_num">4 Modes</div>
+                            <div class="highlight-label" data-i18n="hl.2_label">
+                                Multi-agent execution (foreground / parallel / bg read-only / schedule)
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-num" data-i18n="hl.3_num">9 Built-in</div>
+                            <div class="highlight-label" data-i18n="hl.3_label">
+                                Bundled local MCP servers (with lazy on-demand mounting)
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-num" data-i18n="hl.4_num">0 Pollution</div>
+                            <div class="highlight-label" data-i18n="hl.4_label">
+                                Clean workspace; logs &amp; scratch isolated in ~/.pocket-agent/
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Bento Features ── -->
+            <section id="features" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="feat.eyebrow">Core Capabilities</span>
+                        <h2 data-i18n="feat.title">6 Key Advantages Built for Real-World &amp; Enterprise Workflows</h2>
+                        <p data-i18n="feat.sub">
+                            Beyond coding assistance—authentication security, cost control, cross-host diagnostics, and
+                            native document export in one cohesive CLI.
+                        </p>
+                    </div>
+
+                    <div class="bento-grid">
+                        <article class="bento-card">
+                            <div class="bento-icon icon-indigo" aria-hidden="true">⚡</div>
+                            <h3 data-i18n="feat.1_title">No API Key Needed · 13 Model Tracks</h3>
+                            <p data-i18n-html="feat.1_desc">
+                                Native OpenAI OAuth PKCE (reusing your ChatGPT Plus/Pro subscription), plus Google
+                                Gemini OAuth, OpenRouter, Azure, Cerebras, Groq, Mistral, local Ollama (with native
+                                <code>&lt;think&gt;</code> parsing), and custom endpoints. Switch mid-session via
+                                <code>/model</code>.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">ChatGPT OAuth</span>
+                                <span class="mini-tag">Gemini</span>
+                                <span class="mini-tag">Ollama</span>
+                                <span class="mini-tag">/model</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-card">
+                            <div class="bento-icon icon-cyan" aria-hidden="true">⇄</div>
+                            <h3 data-i18n="feat.2_title">Auto-Route Dual-Model Routing</h3>
+                            <p data-i18n-html="feat.2_desc">
+                                Separate <strong>Planner (read-only)</strong> and
+                                <strong>Executor (full tools)</strong> models and reasoning efforts under the same
+                                provider. Enforces atomic handoff guards, target-file action audits, and evidence-backed
+                                internal replans.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">Planner → Executor</span>
+                                <span class="mini-tag">/reasoning</span>
+                                <span class="mini-tag">Action Audit</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-card">
+                            <div class="bento-icon icon-emerald" aria-hidden="true">☍</div>
+                            <h3 data-i18n="feat.3_title">Multi-Agent &amp; Zero-Token Routing</h3>
+                            <p data-i18n-html="feat.3_desc">
+                                Invoke <code>/&lt;name&gt;</code> directly at zero main-agent token cost; run
+                                <code>/parallel</code> Map-Reduce workflows; dispatch <code>/bg</code> read-only
+                                research (preview with <code>/jobs show</code>, inject with <code>/jobs collect</code>);
+                                plus <code>/schedule</code> timers and <code>/goal</code> discipline.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">/parallel</span>
+                                <span class="mini-tag">/bg &amp; /jobs</span>
+                                <span class="mini-tag">/schedule</span>
+                                <span class="mini-tag">/goal</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-card">
+                            <div class="bento-icon icon-amber" aria-hidden="true">🛡</div>
+                            <h3 data-i18n="feat.4_title">Enterprise Security &amp; Zero Pollution</h3>
+                            <p data-i18n-html="feat.4_desc">
+                                Default-deny confirmation gate <code>[y | a | A | c | N]</code> for writes and shell
+                                commands; credentials protected in OS Keyring or JWE vault (no plaintext fallback);
+                                HMAC-SHA256 signed sessions; <code>/undo</code> diff restore &amp; Docker sandbox.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">OS Keyring / JWE</span>
+                                <span class="mini-tag">/undo</span>
+                                <span class="mini-tag">USE_SANDBOX=docker</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-card">
+                            <div class="bento-icon icon-cyan" aria-hidden="true">⊞</div>
+                            <h3 data-i18n="feat.5_title">Bundled MCP Ecosystem &amp; Native Docs</h3>
+                            <p data-i18n-html="feat.5_desc">
+                                Full Stdio, SSE, and Streamable HTTP support (with MCP OAuth 2.1 and
+                                <code>true / lazy / false</code> loading) across 9 bundled MCP servers. Includes native
+                                Word / PDF / PPTX generation, image creation, and SQLite FTS5 <code>/cs</code> code
+                                search.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">MCP Lazy Load</span>
+                                <span class="mini-tag">DOCX / PDF / PPTX</span>
+                                <span class="mini-tag">/cs FTS5</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-card">
+                            <div class="bento-icon icon-indigo" aria-hidden="true">⌘</div>
+                            <h3 data-i18n="feat.6_title">Open SKILL.md &amp; Lifecycle Hooks</h3>
+                            <p data-i18n-html="feat.6_desc">
+                                Follows the open <code>SKILL.md</code> standard compatible with major AI coding agents,
+                                featuring <code>/learn</code> skill extraction, hierarchical
+                                <code>AGENTS.md</code> workspace rules, and <code>before_send</code> /
+                                <code>after_response</code> / <code>before_tool</code> / <code>after_tool</code> hooks.
+                            </p>
+                            <div class="bento-tags">
+                                <span class="mini-tag">SKILL.md</span>
+                                <span class="mini-tag">/learn</span>
+                                <span class="mini-tag">AGENTS.md</span>
+                                <span class="mini-tag">Hooks</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Architecture Diagrams (Original Inline SVG) ── -->
+            <section id="architecture" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="arch.eyebrow">Architecture</span>
+                        <h2 data-i18n="arch.title">Transparent Dual-Model Routing &amp; Layered Governance</h2>
+                        <p data-i18n="arch.sub">
+                            Mechanisms over guesswork: clear boundaries from read-only planning and atomic handoff to
+                            action audits and encrypted vaults.
+                        </p>
+                    </div>
+
+                    <div class="arch-grid">
+                        <!-- Diagram 1: Auto-Route -->
+                        <div class="arch-card">
+                            <div class="arch-card-head">
+                                <h3 data-i18n="arch.1_title">1. Auto-Route Dual-Model Pipeline</h3>
+                                <span data-i18n="arch.1_sub"
+                                    >Shared provider connection pool · Ephemeral internal handoffs never pollute session
+                                    history</span
+                                >
+                            </div>
+                            <div class="svg-wrap">
+                                <svg
+                                    viewBox="0 0 980 230"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    role="img"
+                                    aria-label="Auto-Route Dual-Model Pipeline"
+                                >
+                                    <defs>
+                                        <marker
+                                            id="arrow-blue"
+                                            viewBox="0 0 10 10"
+                                            refX="8"
+                                            refY="5"
+                                            markerWidth="6"
+                                            markerHeight="6"
+                                            orient="auto-start-reverse"
+                                        >
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
+                                        </marker>
+                                        <marker
+                                            id="arrow-green"
+                                            viewBox="0 0 10 10"
+                                            refX="8"
+                                            refY="5"
+                                            markerWidth="6"
+                                            markerHeight="6"
+                                            orient="auto-start-reverse"
+                                        >
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                                        </marker>
+                                        <marker
+                                            id="arrow-amber"
+                                            viewBox="0 0 10 10"
+                                            refX="8"
+                                            refY="5"
+                                            markerWidth="6"
+                                            markerHeight="6"
+                                            orient="auto-start-reverse"
+                                        >
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+                                        </marker>
+                                    </defs>
+
+                                    <rect
+                                        x="20"
+                                        y="70"
+                                        width="130"
+                                        height="66"
+                                        rx="12"
+                                        fill="#1e293b"
+                                        stroke="#64748b"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="85"
+                                        y="99"
+                                        text-anchor="middle"
+                                        fill="#f8fafc"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.user_zh"
+                                    >
+                                        User Prompt
+                                    </text>
+                                    <text
+                                        x="85"
+                                        y="119"
+                                        text-anchor="middle"
+                                        fill="#94a3b8"
+                                        font-size="11"
+                                        data-i18n="svg.user_sub"
+                                    >
+                                        CLI Input
+                                    </text>
+
+                                    <rect
+                                        x="200"
+                                        y="60"
+                                        width="220"
+                                        height="86"
+                                        rx="12"
+                                        fill="#172554"
+                                        stroke="#6366f1"
+                                        stroke-width="2"
+                                    />
+                                    <text
+                                        x="310"
+                                        y="92"
+                                        text-anchor="middle"
+                                        fill="#ffffff"
+                                        font-size="14"
+                                        font-weight="700"
+                                        data-i18n="svg.planner_title"
+                                    >
+                                        Planner (Read-Only)
+                                    </text>
+                                    <text
+                                        x="310"
+                                        y="113"
+                                        text-anchor="middle"
+                                        fill="#c7d2fe"
+                                        font-size="10.5"
+                                        data-i18n="svg.planner_l1"
+                                    >
+                                        Read-only tools only · No writes or shell
+                                    </text>
+                                    <text
+                                        x="310"
+                                        y="131"
+                                        text-anchor="middle"
+                                        fill="#818cf8"
+                                        font-size="10.5"
+                                        data-i18n="svg.planner_l2"
+                                    >
+                                        Standalone atomic handoff guard
+                                    </text>
+
+                                    <rect
+                                        x="225"
+                                        y="176"
+                                        width="170"
+                                        height="40"
+                                        rx="20"
+                                        fill="#064e3b"
+                                        stroke="#10b981"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="310"
+                                        y="201"
+                                        text-anchor="middle"
+                                        fill="#ecfdf5"
+                                        font-size="11.5"
+                                        font-weight="600"
+                                        data-i18n="svg.direct_reply"
+                                    >
+                                        Direct Q&amp;A Reply (P)
+                                    </text>
+
+                                    <rect
+                                        x="495"
+                                        y="60"
+                                        width="230"
+                                        height="86"
+                                        rx="12"
+                                        fill="#0f293a"
+                                        stroke="#06b6d4"
+                                        stroke-width="2"
+                                    />
+                                    <text
+                                        x="610"
+                                        y="92"
+                                        text-anchor="middle"
+                                        fill="#ffffff"
+                                        font-size="14"
+                                        font-weight="700"
+                                        data-i18n="svg.executor_title"
+                                    >
+                                        Executor (Full Tools)
+                                    </text>
+                                    <text
+                                        x="610"
+                                        y="113"
+                                        text-anchor="middle"
+                                        fill="#a5f3fc"
+                                        font-size="10.5"
+                                        data-i18n="svg.executor_l1"
+                                    >
+                                        Executes edits, tests &amp; MCP per blueprint
+                                    </text>
+                                    <text
+                                        x="610"
+                                        y="131"
+                                        text-anchor="middle"
+                                        fill="#22d3ee"
+                                        font-size="10.5"
+                                        data-i18n="svg.executor_l2"
+                                    >
+                                        Target-file action audit before finish
+                                    </text>
+
+                                    <rect
+                                        x="795"
+                                        y="70"
+                                        width="165"
+                                        height="66"
+                                        rx="12"
+                                        fill="#064e3b"
+                                        stroke="#10b981"
+                                        stroke-width="2"
+                                    />
+                                    <text
+                                        x="877"
+                                        y="99"
+                                        text-anchor="middle"
+                                        fill="#ffffff"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.final_title"
+                                    >
+                                        Final Reply (P→E)
+                                    </text>
+                                    <text
+                                        x="877"
+                                        y="119"
+                                        text-anchor="middle"
+                                        fill="#a7f3d0"
+                                        font-size="11"
+                                        data-i18n="svg.final_sub"
+                                    >
+                                        Audit passed · Clean history
+                                    </text>
+
+                                    <line
+                                        x1="150"
+                                        y1="103"
+                                        x2="193"
+                                        y2="103"
+                                        stroke="#818cf8"
+                                        stroke-width="2"
+                                        marker-end="url(#arrow-blue)"
+                                    />
+                                    <line
+                                        x1="310"
+                                        y1="146"
+                                        x2="310"
+                                        y2="170"
+                                        stroke="#34d399"
+                                        stroke-width="1.8"
+                                        marker-end="url(#arrow-green)"
+                                    />
+                                    <line
+                                        x1="420"
+                                        y1="103"
+                                        x2="488"
+                                        y2="103"
+                                        stroke="#818cf8"
+                                        stroke-width="2"
+                                        marker-end="url(#arrow-blue)"
+                                    />
+                                    <text
+                                        x="454"
+                                        y="92"
+                                        text-anchor="middle"
+                                        fill="#a5b4fc"
+                                        font-size="10"
+                                        data-i18n="svg.handoff"
+                                    >
+                                        Clean Handoff
+                                    </text>
+                                    <line
+                                        x1="725"
+                                        y1="103"
+                                        x2="788"
+                                        y2="103"
+                                        stroke="#34d399"
+                                        stroke-width="2"
+                                        marker-end="url(#arrow-green)"
+                                    />
+
+                                    <path
+                                        d="M 610 60 L 610 26 L 310 26 L 310 53"
+                                        stroke="#fbbf24"
+                                        stroke-width="1.8"
+                                        stroke-dasharray="5 4"
+                                        marker-end="url(#arrow-amber)"
+                                    />
+                                    <rect
+                                        x="355"
+                                        y="12"
+                                        width="210"
+                                        height="24"
+                                        rx="6"
+                                        fill="#451a03"
+                                        stroke="#f59e0b"
+                                        stroke-width="1"
+                                    />
+                                    <text
+                                        x="460"
+                                        y="28"
+                                        text-anchor="middle"
+                                        fill="#fde68a"
+                                        font-size="10.5"
+                                        data-i18n="svg.replan"
+                                    >
+                                        Evidence-backed Re-plan (bounded)
+                                    </text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Diagram 2: Layered System -->
+                        <div class="arch-card">
+                            <div class="arch-card-head">
+                                <h3 data-i18n="arch.2_title">2. Layered System &amp; Security Boundaries</h3>
+                                <span data-i18n="arch.2_sub"
+                                    >CLI Frontend · Agent Core · Engine Adapters · MCP Tools · Isolated Sandbox</span
+                                >
+                            </div>
+                            <div class="svg-wrap">
+                                <svg
+                                    viewBox="0 0 980 280"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    role="img"
+                                    aria-label="Layered System and Security Boundaries"
+                                >
+                                    <rect
+                                        x="20"
+                                        y="20"
+                                        width="940"
+                                        height="52"
+                                        rx="10"
+                                        fill="#1e293b"
+                                        stroke="#475569"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="40"
+                                        y="45"
+                                        fill="#f8fafc"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.cli_title"
+                                    >
+                                        CLI Frontend (Rich · prompt_toolkit · Slash Commands)
+                                    </text>
+                                    <text x="40" y="62" fill="#94a3b8" font-size="11" data-i18n="svg.cli_sub">
+                                        /model · /reasoning · /bg · /jobs · /schedule · /goal · /undo · Zero-Token
+                                        /&lt;name&gt; routing
+                                    </text>
+
+                                    <rect
+                                        x="20"
+                                        y="88"
+                                        width="940"
+                                        height="62"
+                                        rx="10"
+                                        fill="#172554"
+                                        stroke="#6366f1"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="40"
+                                        y="114"
+                                        fill="#ffffff"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.core_title"
+                                    >
+                                        Agent Core &amp; Pipeline (Auto-Route · Context Budget · History Compactor)
+                                    </text>
+                                    <text x="40" y="135" fill="#c7d2fe" font-size="11" data-i18n="svg.core_sub">
+                                        Unified ToolRegistry · Tool output spillover to disk · Subagents / Skills /
+                                        Hooks lifecycle
+                                    </text>
+
+                                    <rect
+                                        x="20"
+                                        y="166"
+                                        width="458"
+                                        height="92"
+                                        rx="10"
+                                        fill="#2e1065"
+                                        stroke="#8b5cf6"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="40"
+                                        y="192"
+                                        fill="#ffffff"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.eng_title"
+                                    >
+                                        LLM Engine Adapters (EngineFactory)
+                                    </text>
+                                    <text x="40" y="213" fill="#ddd6fe" font-size="11" data-i18n="svg.eng_l1">
+                                        ChatGPT OAuth PKCE · Gemini · OpenRouter · Azure
+                                    </text>
+                                    <text x="40" y="232" fill="#ddd6fe" font-size="11" data-i18n="svg.eng_l2">
+                                        Cerebras · Groq · SambaNova · Mistral · Ollama (&lt;think&gt;)
+                                    </text>
+
+                                    <rect
+                                        x="498"
+                                        y="166"
+                                        width="462"
+                                        height="92"
+                                        rx="10"
+                                        fill="#064e3b"
+                                        stroke="#10b981"
+                                        stroke-width="1.5"
+                                    />
+                                    <text
+                                        x="518"
+                                        y="192"
+                                        fill="#ffffff"
+                                        font-size="13"
+                                        font-weight="700"
+                                        data-i18n="svg.sec_title"
+                                    >
+                                        Tools, MCP &amp; Security Governance (Default-Deny)
+                                    </text>
+                                    <text x="518" y="213" fill="#a7f3d0" font-size="11" data-i18n="svg.sec_l1">
+                                        Built-in FS / Shell / FTS5 / Doc / Image + 9 Bundled MCP Servers
+                                    </text>
+                                    <text x="518" y="232" fill="#6ee7b7" font-size="11" data-i18n="svg.sec_l2">
+                                        OS Keyring / JWE Vault · HMAC-SHA256 Sessions · ~/.pocket-agent/ Sandbox
+                                    </text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Interactive Showcase (5 Screenshot Slots) ── -->
+            <section id="showcase" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="show.eyebrow">Visual Tour</span>
+                        <h2 data-i18n="show.title">Interactive Feature Preview</h2>
+                        <p data-i18n-html="show.sub">
+                            Select a tab to switch scenes; once screenshots are placed in <code>assets/</code>, they
+                            render automatically with click-to-zoom lightbox support.
+                        </p>
+                    </div>
+
+                    <div
+                        class="showcase-tabs"
+                        role="tablist"
+                        aria-label="Feature preview tabs"
+                        data-i18n-aria="show.tabs_aria"
+                    >
+                        <button class="tab-btn active" type="button" data-shot-tab="setup" data-i18n="show.tab_setup">
+                            1. Setup &amp; Providers
+                        </button>
+                        <button class="tab-btn" type="button" data-shot-tab="autoroute" data-i18n="show.tab_autoroute">
+                            2. Auto-Route Setup
+                        </button>
+                        <button class="tab-btn" type="button" data-shot-tab="bg" data-i18n="show.tab_bg">
+                            3. Background /bg
+                        </button>
+                        <button class="tab-btn" type="button" data-shot-tab="slash" data-i18n="show.tab_slash">
+                            4. Slash &amp; Skills
+                        </button>
+                        <button class="tab-btn" type="button" data-shot-tab="security" data-i18n="show.tab_security">
+                            5. Confirm Gate
+                        </button>
+                    </div>
+
+                    <div class="terminal-frame">
+                        <div class="terminal-header">
+                            <div class="terminal-dots" aria-hidden="true">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <div class="terminal-title">PocketAgent Feature Preview</div>
+                            <div class="terminal-title" data-i18n="show.zoom_hint">Click image to zoom</div>
+                        </div>
+
+                        <div class="showcase-panel active" data-shot-panel="setup">
+                            <div class="shot-stage">
+                                <img
+                                    src="assets/feature-setup-providers.png"
+                                    alt="pocket setup wizard showing the 13 built-in model providers"
+                                    data-i18n-alt="show.p1_alt"
+                                />
+                                <div class="shot-placeholder">
+                                    <span class="placeholder-badge" data-i18n="show.p1_badge"
+                                        >Screenshot Slot #2 · assets/feature-setup-providers.png</span
+                                    >
+                                    <h4 data-i18n="show.p1_title">
+                                        First-Time Setup Wizard (pocket setup) &amp; 13 Providers
+                                    </h4>
+                                    <p data-i18n-html="show.p1_desc">
+                                        Capture the terminal screen inside <code>pocket setup</code> displaying the
+                                        service provider selection menu.
+                                    </p>
+                                    <span class="placeholder-meta" data-i18n="show.p1_meta"
+                                        >Maps to existing docs/assets/01-setup-2.png</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-panel" data-shot-panel="autoroute">
+                            <div class="shot-stage">
+                                <img
+                                    src="assets/feature-auto-route.png"
+                                    alt="Auto-Route dual-model (Planner and Executor) and reasoning effort configuration screen"
+                                    data-i18n-alt="show.p2_alt"
+                                />
+                                <div class="shot-placeholder">
+                                    <span class="placeholder-badge" data-i18n="show.p2_badge"
+                                        >Screenshot Slot #3 · assets/feature-auto-route.png</span
+                                    >
+                                    <h4 data-i18n="show.p2_title">
+                                        Auto-Route Dual-Model &amp; Reasoning Effort Setup
+                                    </h4>
+                                    <p data-i18n="show.p2_desc">
+                                        Capture the Planner / Executor model and reasoning_effort configuration menu or
+                                        live toolbar route badge.
+                                    </p>
+                                    <span class="placeholder-meta" data-i18n="show.p2_meta"
+                                        >Maps to existing docs/assets/01-setup-auto_route-2.png</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-panel" data-shot-panel="bg">
+                            <div class="shot-stage">
+                                <img
+                                    src="assets/feature-bg-subagents.png"
+                                    alt="Non-blocking /bg read-only background subagent with two-line live status bar"
+                                    data-i18n-alt="show.p3_alt"
+                                />
+                                <div class="shot-placeholder">
+                                    <span class="placeholder-badge" data-i18n="show.p3_badge"
+                                        >Screenshot Slot #4 · assets/feature-bg-subagents.png</span
+                                    >
+                                    <h4 data-i18n="show.p3_title">
+                                        /bg Background Read-Only Subagent &amp; Live Status Bar
+                                    </h4>
+                                    <p data-i18n-html="show.p3_desc">
+                                        Capture launching a <code>/bg</code> task with the two-line live status bar and
+                                        <code>/jobs</code> preview/collect flow.
+                                    </p>
+                                    <span class="placeholder-meta" data-i18n="show.p3_meta"
+                                        >Maps to existing docs/assets/02-main-3.png</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-panel" data-shot-panel="slash">
+                            <div class="shot-stage">
+                                <img
+                                    src="assets/feature-slash-skills.png"
+                                    alt="Slash commands and SKILL.md auto-completion menu"
+                                    data-i18n-alt="show.p4_alt"
+                                />
+                                <div class="shot-placeholder">
+                                    <span class="placeholder-badge" data-i18n="show.p4_badge"
+                                        >Screenshot Slot #5 · assets/feature-slash-skills.png</span
+                                    >
+                                    <h4 data-i18n="show.p4_title">Slash Commands &amp; Skill Auto-Completion</h4>
+                                    <p data-i18n-html="show.p4_desc">
+                                        Capture typing <code>/</code> in the prompt to expand slash commands, subagent
+                                        shortcuts, and skill completions.
+                                    </p>
+                                    <span class="placeholder-meta" data-i18n="show.p4_meta"
+                                        >Maps to existing docs/assets/02-main-2.png</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-panel" data-shot-panel="security">
+                            <div class="shot-stage">
+                                <img
+                                    src="assets/feature-security-confirm.png"
+                                    alt="Default-deny interactive confirmation gate before shell commands or file writes"
+                                    data-i18n-alt="show.p5_alt"
+                                />
+                                <div class="shot-placeholder">
+                                    <span class="placeholder-badge" data-i18n="show.p5_badge"
+                                        >Screenshot Slot #6 · assets/feature-security-confirm.png</span
+                                    >
+                                    <h4 data-i18n="show.p5_title">
+                                        Default-Deny Confirmation Gate ([y | a | A | c | N])
+                                    </h4>
+                                    <p data-i18n="show.p5_desc">
+                                        Capture the interactive permission prompt or diff preview triggered before
+                                        executing shell commands, file writes, or sensitive MCP tools.
+                                    </p>
+                                    <span class="placeholder-meta" data-i18n="show.p5_meta"
+                                        >Recommended 16:9 ratio (e.g., 1600 × 900 px)</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-thumbs" aria-label="Screenshot slots">
+                        <button class="thumb-item active" type="button" data-shot-tab="setup">
+                            <strong data-i18n="show.th_1">1. Provider Setup Wizard</strong>
+                            <code>assets/feature-setup-providers.png</code>
+                        </button>
+                        <button class="thumb-item" type="button" data-shot-tab="autoroute">
+                            <strong data-i18n="show.th_2">2. Auto-Route Setup</strong>
+                            <code>assets/feature-auto-route.png</code>
+                        </button>
+                        <button class="thumb-item" type="button" data-shot-tab="bg">
+                            <strong data-i18n="show.th_3">3. Background /bg</strong>
+                            <code>assets/feature-bg-subagents.png</code>
+                        </button>
+                        <button class="thumb-item" type="button" data-shot-tab="slash">
+                            <strong data-i18n="show.th_4">4. Slash Auto-Complete</strong>
+                            <code>assets/feature-slash-skills.png</code>
+                        </button>
+                        <button class="thumb-item" type="button" data-shot-tab="security">
+                            <strong data-i18n="show.th_5">5. Confirm Gate</strong>
+                            <code>assets/feature-security-confirm.png</code>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Providers & MCP Matrix ── -->
+            <section id="ecosystem" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="eco.eyebrow">Ecosystem</span>
+                        <h2 data-i18n="eco.title">13 Model Providers × 9 Bundled MCP Servers</h2>
+                        <p data-i18n="eco.sub">
+                            From frontier cloud reasoning to air-gapped local inference, from database inspection to
+                            remote host diagnostics—all in one CLI.
+                        </p>
+                    </div>
+
+                    <div class="provider-pills" aria-label="Supported model providers">
+                        <span class="provider-pill" data-i18n-html="eco.p_chatgpt"
+                            >ChatGPT Plus / Pro <small>OAuth · No Key</small></span
+                        >
+                        <span class="provider-pill" data-i18n-html="eco.p_gemini"
+                            >Google Gemini <small>OAuth / Key</small></span
+                        >
+                        <span class="provider-pill">OpenRouter</span>
+                        <span class="provider-pill">Azure OpenAI / AI Foundry</span>
+                        <span class="provider-pill">Cerebras Cloud</span>
+                        <span class="provider-pill">Groq Cloud</span>
+                        <span class="provider-pill">SambaNova Cloud</span>
+                        <span class="provider-pill">Mistral AI</span>
+                        <span class="provider-pill">Ollama Cloud</span>
+                        <span class="provider-pill" data-i18n-html="eco.p_ollama"
+                            >Ollama <small>Local Offline</small></span
+                        >
+                        <span class="provider-pill" data-i18n-html="eco.p_compat"
+                            >OpenAI-Compatible <small>vLLM / LM Studio</small></span
+                        >
+                    </div>
+
+                    <div class="mcp-grid">
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>browser_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.browser_tag">CDP Automation</span>
+                            </div>
+                            <p data-i18n="mcp.browser_desc">
+                                Pure-Python browser automation driving system Edge/Chrome without Node.js or extra
+                                browser downloads; supports screenshots and session reuse.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>github_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.github_tag">PR / CI Review</span>
+                            </div>
+                            <p data-i18n="mcp.github_desc">
+                                Inspect Issues, PR diffs, reviews, and Actions CI logs, with template-aware PR creation
+                                and mandatory user confirmation.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>sqlite_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.sqlite_tag">Local Database</span>
+                            </div>
+                            <p data-i18n="mcp.sqlite_desc">
+                                Read-only SQLite schema inspection, DDL lookup, SELECT queries, EXPLAIN plans, health
+                                checks, and safe runtime DB switching.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>mysql_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.mysql_tag">Remote DB Read-Only</span>
+                            </div>
+                            <p data-i18n="mcp.mysql_desc">
+                                MySQL / MariaDB schema, replication, and server health inspection with strict
+                                single-statement read-only enforcement and secret prompting.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>mssql_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.mssql_tag">SQL Server</span>
+                            </div>
+                            <p data-i18n="mcp.mssql_desc">
+                                Microsoft SQL Server DMV diagnostics, missing index inspection, backup/AG status checks,
+                                and read-only querying.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>memory_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.memory_tag">Cross-Session Memory</span>
+                            </div>
+                            <p data-i18n="mcp.memory_desc">
+                                Workspace-isolated local JSON long-term memory search and fact storage with zero fixed
+                                system-prompt overhead.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>rhel_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.rhel_tag">SSH Read-Only</span>
+                            </div>
+                            <p data-i18n="mcp.rhel_desc">
+                                Structured read-only RHEL/Linux health checks, journal logs, and cert expiry diagnostics
+                                with key/password dual auth.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>win_rdp_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.rdp_tag">RDP Visual Control</span>
+                            </div>
+                            <p data-i18n="mcp.rdp_desc">
+                                Remote Windows RDP (Port 3389) screenshots, read-only system inspection, and
+                                window-bound GUI control.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
+                                <code>netdiag_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.netdiag_tag">Layered NetDiag</span>
+                            </div>
+                            <p data-i18n="mcp.netdiag_desc">
+                                DNS → TCP → TLS → HTTP staged evidence diagnostics and multi-resolver comparison;
+                                disabled by default with per-call confirmation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Install Hub ── -->
+            <section id="install" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow" data-i18n="inst.eyebrow">Quick Install</span>
+                        <h2 data-i18n="inst.title">Simple, Flexible Ways to Install</h2>
+                        <p data-i18n-html="inst.sub">
+                            Whether on a personal workstation, a locked-down enterprise Windows host without PowerShell,
+                            or via <code>uv</code> / <code>pip</code>, get running in under a minute.
+                        </p>
+                    </div>
+
+                    <div class="install-box">
+                        <div class="install-tabs" role="tablist" aria-label="Install methods">
+                            <button
+                                class="install-tab active"
+                                type="button"
+                                data-install-tab="win-ps"
+                                data-i18n="inst.tab_ps"
+                            >
+                                Windows (PowerShell)
+                            </button>
+                            <button
+                                class="install-tab"
+                                type="button"
+                                data-install-tab="win-cmd"
+                                data-i18n="inst.tab_cmd"
+                            >
+                                Windows Enterprise (CMD)
+                            </button>
+                            <button
+                                class="install-tab"
+                                type="button"
+                                data-install-tab="posix"
+                                data-i18n="inst.tab_posix"
+                            >
+                                Linux / macOS
+                            </button>
+                            <button
+                                class="install-tab"
+                                type="button"
+                                data-install-tab="git-pip"
+                                data-i18n="inst.tab_git"
+                            >
+                                uv / pipx / pip (Git)
+                            </button>
+                            <button
+                                class="install-tab"
+                                type="button"
+                                data-install-tab="portable"
+                                data-i18n="inst.tab_zip"
+                            >
+                                Offline Portable ZIP
+                            </button>
+                        </div>
+
+                        <div class="install-panel active" data-install-panel="win-ps">
+                            <h3 data-i18n="inst.ps_title">Windows One-Line Install (Recommended)</h3>
+                            <p class="install-desc" data-i18n-html="inst.ps_desc">
+                                Downloads the latest portable release (with an officially signed Python 3.14 runtime—no
+                                pre-installed Python needed), verifies SHA-256 checksums, and registers
+                                <code>pocket</code>.
+                            </p>
+                            <div class="code-block">
+                                <pre id="cmd-win-ps">
+irm https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.ps1 | iex</pre
+                                >
+                                <button
+                                    class="copy-btn"
+                                    type="button"
+                                    data-copy-target="cmd-win-ps"
+                                    data-i18n="ui.copy"
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="install-note" data-i18n-html="inst.ps_note">
+                                💡 Installs to <code>%LOCALAPPDATA%\PocketAgent</code> while preserving
+                                <code>~/.pocket-agent</code>; run <code>/update</code> inside the CLI anytime for
+                                in-place updates.
+                            </div>
+                        </div>
+
+                        <div class="install-panel" data-install-panel="win-cmd">
+                            <h3 data-i18n="inst.cmd_title">Windows Enterprise Environment (CMD Only, No PowerShell)</h3>
+                            <p class="install-desc" data-i18n-html="inst.cmd_desc">
+                                Built for managed enterprise workstations where PowerShell is restricted by Group
+                                Policy, using only built-in Windows <code>curl</code> and <code>cmd.exe</code>.
+                            </p>
+                            <div class="code-block">
+                                <pre id="cmd-win-cmd">
+curl -fsSLO https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.cmd && install.cmd</pre
+                                >
+                                <button
+                                    class="copy-btn"
+                                    type="button"
+                                    data-copy-target="cmd-win-cmd"
+                                    data-i18n="ui.copy"
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="install-note" data-i18n-html="inst.cmd_note">
+                                💡 Preserves the full Modern Portable layout, SHA-256 verification, and in-CLI
+                                <code>/update</code>; pass <code>--uninstall</code> to remove cleanly.
+                            </div>
+                        </div>
+
+                        <div class="install-panel" data-install-panel="posix">
+                            <h3 data-i18n="inst.posix_title">Linux / macOS One-Line Install</h3>
+                            <p class="install-desc" data-i18n-html="inst.posix_desc">
+                                Sets up an isolated virtual environment in <code>~/.local/share/pocket-agent</code> and
+                                registers <code>pocket</code> and <code>pocket-agent</code> launchers in
+                                <code>~/.local/bin/</code>.
+                            </p>
+                            <div class="code-block">
+                                <pre id="cmd-posix">
+curl -fsSL https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.sh | sh</pre
+                                >
+                                <button class="copy-btn" type="button" data-copy-target="cmd-posix" data-i18n="ui.copy">
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="install-note" data-i18n-html="inst.posix_note">
+                                💡 Automatically fetches Python 3.14+ when <code>uv</code> is installed; otherwise
+                                requires local Python 3.14+ with <code>venv</code>.
+                            </div>
+                        </div>
+
+                        <div class="install-panel" data-install-panel="git-pip">
+                            <h3 data-i18n="inst.git_title">Install from Git via uv tool / pipx / pip</h3>
+                            <p class="install-desc" data-i18n-html="inst.git_desc">
+                                Ideal for developers with <strong>Python 3.14+</strong> and <strong>Git</strong> already
+                                installed. Isolated CLI environments (<code>uv tool</code> or <code>pipx</code>) are
+                                recommended:
+                            </p>
+                            <div class="code-block">
+                                <pre id="cmd-uv">uv tool install git+https://github.com/zanta0529/pocket-agent</pre>
+                                <button class="copy-btn" type="button" data-copy-target="cmd-uv" data-i18n="ui.copy">
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="code-block">
+                                <pre id="cmd-pipx">pipx install git+https://github.com/zanta0529/pocket-agent</pre>
+                                <button class="copy-btn" type="button" data-copy-target="cmd-pipx" data-i18n="ui.copy">
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="code-block">
+                                <pre id="cmd-pip">pip install git+https://github.com/zanta0529/pocket-agent</pre>
+                                <button class="copy-btn" type="button" data-copy-target="cmd-pip" data-i18n="ui.copy">
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="install-note" data-i18n-html="inst.git_note">
+                                💡 Upgrade via your package tool (e.g., <code>uv tool upgrade pocket-agent</code>).
+                                Avoid mixing this with the One-Line Install on the same machine so
+                                <code>PATH</code> does not carry duplicate commands.
+                            </div>
+                        </div>
+
+                        <div class="install-panel" data-install-panel="portable">
+                            <h3 data-i18n="inst.zip_title">Offline / Manual Install (Windows Portable ZIP)</h3>
+                            <p class="install-desc" data-i18n-html="inst.zip_desc">
+                                No <code>PATH</code> changes and no Python installation required. Extract to any folder
+                                (e.g., <code>D:\PocketAgent</code>) and double-click <code>pocket.bat</code> to start
+                                immediately.
+                            </p>
+                            <div class="hero-cta" style="justify-content: flex-start; margin-bottom: 14px">
+                                <a
+                                    class="btn btn-primary"
+                                    href="https://github.com/zanta0529/pocket-agent/releases/latest/download/PocketAgent-portable.zip"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-i18n="inst.zip_btn_dl"
+                                >
+                                    Download Latest PocketAgent-portable.zip
+                                </a>
+                                <a
+                                    class="btn btn-secondary"
+                                    href="https://github.com/zanta0529/pocket-agent/releases"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-i18n="inst.zip_btn_all"
+                                >
+                                    Browse All Releases
+                                </a>
+                            </div>
+                            <div class="install-note" data-i18n-html="inst.zip_note">
+                                💡 Bundles an officially signed python.org runtime and all dependencies to avoid
+                                antivirus false positives common with unsigned single-file <code>.exe</code> builds.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="steps-row" aria-label="Three-step quick start">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <h4 data-i18n="step.1_title">Finish Installing</h4>
+                            <p data-i18n-html="step.1_desc">
+                                Pick any install method above so <code>pocket</code> (or <code>pocket.bat</code> in the
+                                portable folder) is ready.
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">2</span>
+                            <h4 data-i18n="step.2_title">Run pocket setup</h4>
+                            <p data-i18n="step.2_desc">
+                                The interactive wizard configures your language, ChatGPT OAuth / Gemini / API keys, and
+                                default model or Auto-Route.
+                            </p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">3</span>
+                            <h4 data-i18n="step.3_title">Launch pocket</h4>
+                            <p data-i18n-html="step.3_desc">
+                                Start chatting right away with <code>@filename</code> references,
+                                <code>Alt+V</code> screenshot paste, <code>/bg</code> research, and MCP tools.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ── Footer ── -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div data-i18n-html="footer.copy">
+                    <strong>PocketAgent</strong> · Released under the MIT License · Use in authorized environments and
+                    review every confirmation prompt
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/zanta0529/pocket-agent" target="_blank" rel="noopener noreferrer"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://github.com/zanta0529/pocket-agent/releases"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Releases</a
+                    >
+                    <a
+                        href="https://github.com/zanta0529/pocket-agent/tree/main/docs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="footer.docs"
+                        >Docs</a
+                    >
+                    <a
+                        href="https://github.com/zanta0529/pocket-agent/blob/main/LICENSE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >MIT License</a
+                    >
+                </div>
+            </div>
+        </footer>
+
+        <!-- ── Lightbox ── -->
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+            <div class="lightbox-inner">
+                <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">×</button>
+                <img id="lightbox-img" src="" alt="" />
+                <div id="lightbox-caption" class="lightbox-caption"></div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <script src="i18n.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
