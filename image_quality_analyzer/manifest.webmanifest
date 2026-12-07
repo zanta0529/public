@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "圖片壓縮品質分析工具",
+  "short_name": "圖片品質分析",
+  "description": "採用 MSE、PSNR、SSIM 指標量化對比分析圖片壓縮前後畫質損失的純客戶端工具。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e293b",
+  "theme_color": "#4f46e5",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./logo.svg",
+      "sizes": "64x64 192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-maskable.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
