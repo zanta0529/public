@@ -33,6 +33,10 @@
     --metrics-psnr-bg: rgba(147, 51, 234, 0.03);
     --metrics-ssim-bg: rgba(79, 70, 229, 0.03);
     --metrics-mse-bg: rgba(219, 39, 119, 0.03);
+
+    --metric-hint-color: #0369a1;
+    --metric-hint-bg: rgba(3, 105, 161, 0.08);
+    --metric-hint-border: rgba(3, 105, 161, 0.25);
 }
 
 :root[data-theme="dark"] {
@@ -70,6 +74,10 @@
     --metrics-psnr-bg: rgba(192, 132, 252, 0.06);
     --metrics-ssim-bg: rgba(129, 140, 248, 0.06);
     --metrics-mse-bg: rgba(244, 114, 182, 0.06);
+
+    --metric-hint-color: #fb923c;
+    --metric-hint-bg: rgba(251, 146, 60, 0.12);
+    --metric-hint-border: rgba(251, 146, 60, 0.3);
 }
 
 /* 重置與全域樣式 */
@@ -101,7 +109,9 @@ body {
         sans-serif;
     background: var(--bg-gradient);
     min-height: 100vh;
-    padding: 1rem;
+    min-height: 100dvh;
+    padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
     color: var(--text-main);
     display: flex;
     justify-content: center;
@@ -116,125 +126,89 @@ body {
     border: 1px solid var(--card-border);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-radius: 1.5rem;
+    border-radius: 1.25rem;
     box-shadow: var(--shadow);
-    padding: 1.5rem;
-    margin: 1rem 0;
+    padding: 1.25rem;
+    margin: 0.25rem 0;
     position: relative;
 }
 
-@media (min-width: 768px) {
-    body {
-        padding: 2.5rem 1.5rem;
-    }
-    .container {
-        padding: 3rem;
-        margin-top: 1.5rem;
-    }
+/* 頁首樣式與主題按鈕並排對齊 */
+header {
+    margin-bottom: 1.25rem;
 }
-
-/* 主題切換懸浮按鈕 */
-.theme-toggle-btn {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    cursor: pointer;
+.header-top {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: var(--shadow);
-    z-index: 100;
-    transition:
-        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-        background-color 0.3s,
-        border-color 0.3s,
-        color 0.3s;
-}
-.theme-toggle-btn:hover {
-    transform: rotate(30deg) scale(1.1);
-    border-color: var(--primary);
-}
-.theme-toggle-btn:active {
-    transform: rotate(30deg) scale(0.95);
-}
-
-/* 頁首樣式與行動端防折行優化 */
-header {
-    margin-bottom: 2.5rem;
-    padding-right: 3.5rem; /* 避開主題按鈕 */
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 .title-container {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex-wrap: nowrap; /* 強制圖示與標題排在同一行 */
+    min-width: 0;
 }
 .header-icon {
     color: var(--primary);
     flex-shrink: 0;
 }
 h1 {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
     font-weight: 700;
     background: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: -0.5px;
     line-height: 1.3;
-    word-break: keep-all; /* 防止單個字折行 */
-}
-@media (min-width: 768px) {
-    h1 {
-        font-size: 2.1rem;
-    }
-}
-@media (max-width: 480px) {
-    h1 {
-        font-size: 1.2rem;
-    }
-    .theme-toggle-btn {
-        top: 1rem;
-        right: 1rem;
-        width: 2.5rem;
-        height: 2.5rem;
-    }
-    header {
-        padding-right: 3rem;
-        margin-bottom: 1.75rem;
-    }
+    word-break: keep-all;
 }
 .subtitle {
     color: var(--text-sub);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     line-height: 1.5;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
 }
 
-/* 拖曳上傳網格 */
+/* 主題切換按鈕（維持 >= 44px 觸控目標） */
+.theme-toggle-btn {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+.theme-toggle-btn:active {
+    transform: rotate(30deg) scale(0.95);
+}
+
+/* 拖曳上傳網格（手機首屏緊湊配置） */
 .upload-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-}
-@media (min-width: 768px) {
-    .upload-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    gap: 0.85rem;
+    margin-bottom: 1rem;
 }
 
 /* 拖曳卡片設計 */
 .upload-box {
     border: 2px dashed var(--card-border);
     background: rgba(255, 255, 255, 0.01);
-    border-radius: 1.25rem;
-    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+    padding: 1.15rem 1rem;
     text-align: center;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -243,15 +217,14 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 250px;
+    min-height: 142px;
+    -webkit-tap-highlight-color: transparent;
 }
 .upload-box > * {
     pointer-events: none;
 }
-.upload-box:hover {
-    border-color: var(--primary-border);
-    background: var(--primary-bg);
-    transform: translateY(-2px);
+.upload-box:active {
+    transform: scale(0.99);
 }
 .upload-box.drag-over {
     border-style: solid;
@@ -279,13 +252,64 @@ h1 {
     background: var(--primary-bg);
 }
 .theme-toggle-btn:focus-visible,
-.btn-analyze:focus-visible {
+.btn-analyze:focus-visible,
+.btn-secondary:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
+
+/* 裝置專屬上傳提示 */
+.hint-desktop {
+    display: none;
+}
+.hint-touch {
+    display: inline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hint-desktop {
+        display: inline;
+    }
+    .hint-touch {
+        display: none;
+    }
+}
+
+/* 僅在支援精準游標懸停的裝置啟用 hover，避免觸控殘留 */
+@media (hover: hover) {
+    .theme-toggle-btn:hover {
+        transform: rotate(30deg) scale(1.1);
+        border-color: var(--primary);
+    }
+    .upload-box:hover {
+        border-color: var(--primary-border);
+        background: var(--primary-bg);
+        transform: translateY(-2px);
+    }
+    .upload-box:hover .upload-icon {
+        color: var(--primary);
+        transform: translateY(-4px);
+    }
+    .btn-analyze:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+        background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    }
+    .btn-secondary:not(:disabled):hover {
+        border-color: var(--primary-border);
+        background: var(--primary-bg);
+        color: var(--text-main);
+    }
+    .btn-secondary-danger:not(:disabled):hover {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+    }
+}
+
 .error-banner {
-    margin-bottom: 1.25rem;
-    padding: 0.9rem 1.2rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.15rem;
     border-radius: 0.9rem;
     border: 1px solid var(--danger-border);
     background: var(--danger-bg);
@@ -309,23 +333,19 @@ h1 {
 }
 .upload-icon {
     color: var(--text-sub);
-    width: 44px;
-    height: 44px;
-    margin-bottom: 1rem;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0.5rem;
     transition:
         color 0.3s,
         transform 0.3s;
 }
-.upload-box:hover .upload-icon {
-    color: var(--primary);
-    transform: translateY(-4px);
-}
 .upload-text {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--text-main);
     font-weight: 600;
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
 }
 .upload-hint {
     font-size: 0.8rem;
@@ -343,12 +363,12 @@ h1 {
 }
 .preview-img {
     max-width: 100%;
-    max-height: 160px;
+    max-height: 96px;
     border-radius: 0.75rem;
     object-fit: contain;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     border: 1px solid var(--card-border);
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
 }
 @keyframes fadeIn {
     from {
@@ -361,28 +381,71 @@ h1 {
     }
 }
 
-/* 上傳成功之 Badge */
+/* 上傳成功之 Badge 與更換提示 */
 .file-name {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--success);
     background: var(--success-bg);
     border: 1px solid var(--success-border);
     padding: 0.35rem 0.75rem;
     border-radius: 2rem;
-    word-break: break-all;
+    word-break: break-word;
     font-weight: 500;
     display: inline-block;
-    max-width: 90%;
+    max-width: 95%;
+}
+.replace-hint {
+    font-size: 0.74rem;
+    color: var(--text-sub);
+    margin-top: 0.4rem;
+}
+
+/* 快捷操作列 */
+.upload-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.upload-actions[hidden] {
+    display: none;
+}
+.btn-secondary {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+.btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 /* 分析按鈕 */
 .btn-analyze {
     width: 100%;
+    min-height: 3.25rem;
     background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
     color: white;
-    padding: 1.1rem;
+    padding: 1rem;
     border: none;
     border-radius: 1rem;
+    font-family: inherit;
     font-weight: 600;
     font-size: 1.05rem;
     cursor: pointer;
@@ -392,14 +455,10 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    -webkit-tap-highlight-color: transparent;
 }
-.btn-analyze:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
-    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-}
-.btn-analyze:active {
-    transform: translateY(0);
+.btn-analyze:active:not(:disabled) {
+    transform: scale(0.99);
 }
 .btn-analyze:disabled {
     background: var(--card-border);
@@ -413,7 +472,7 @@ h1 {
 /* 分析結果區段 */
 #resultsSection {
     display: none;
-    margin-top: 3rem;
+    margin-top: 2.25rem;
     animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 @keyframes fadeInUp {
@@ -429,10 +488,10 @@ h1 {
 
 /* 評級卡片 */
 .rating-card {
-    padding: 1.75rem;
+    padding: 1.5rem;
     border-radius: 1.25rem;
     border: 1px solid var(--card-border);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -454,7 +513,7 @@ h1 {
     margin-bottom: 0.5rem;
 }
 .rating-value {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -495,8 +554,9 @@ h1 {
     }
 }
 .size-percent {
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     background: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -506,12 +566,14 @@ h1 {
 .metrics-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 @media (min-width: 600px) {
     .metrics-grid {
         grid-template-columns: 1fr 1fr 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
     }
 }
 
@@ -520,7 +582,7 @@ h1 {
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid;
     border-radius: 1.25rem;
-    padding: 1.5rem;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -541,17 +603,36 @@ h1 {
     background: var(--metrics-mse-bg);
     --metric-color: #ec4899;
 }
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin-bottom: 0.65rem;
+}
 .metric-label {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-sub);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0;
+}
+.metric-hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--metric-hint-color);
+    background: var(--metric-hint-bg);
+    border: 1px solid var(--metric-hint-border);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
 }
 .metric-value {
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     color: var(--metric-color);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 .metric-desc {
     font-size: 0.8rem;
@@ -564,13 +645,13 @@ h1 {
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid var(--card-border);
     border-radius: 1.25rem;
-    padding: 1.75rem;
-    margin-bottom: 2rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 .info-title {
     font-size: 1.05rem;
     font-weight: 600;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -578,17 +659,20 @@ h1 {
 .info-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
     font-size: 0.9rem;
 }
 @media (min-width: 540px) {
     .info-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
     }
 }
 .info-item {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px dashed var(--card-border);
 }
@@ -601,15 +685,18 @@ h1 {
 }
 .info-val {
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
 }
 
 /* 使用建議框 */
 .suggestion-box {
     background: var(--primary-bg);
     border-left: 4px solid var(--primary);
-    padding: 1.5rem;
+    padding: 1.35rem;
     border-radius: 0.75rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 .suggestion-title {
     font-weight: 600;
@@ -630,22 +717,23 @@ h1 {
 /* 指標詞彙說明 */
 .glossary {
     border-top: 1px solid var(--card-border);
-    padding-top: 2rem;
-    margin-top: 2rem;
+    padding-top: 1.75rem;
+    margin-top: 1.75rem;
 }
 .glossary-title {
     font-size: 1.1rem;
     font-weight: 600;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
 }
 .glossary-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
 }
 @media (min-width: 600px) {
     .glossary-grid {
         grid-template-columns: 1fr 1fr 1fr;
+        gap: 1.25rem;
     }
 }
 .glossary-item {
@@ -665,6 +753,84 @@ h1 {
     font-size: 0.825rem;
     color: var(--text-sub);
     line-height: 1.5;
+}
+
+/* 桌面端恢復寬敞佈局 */
+@media (min-width: 768px) {
+    body {
+        padding: 2.5rem 1.5rem;
+    }
+    .container {
+        padding: 3rem;
+        margin-top: 1.5rem;
+        border-radius: 1.5rem;
+    }
+    header {
+        margin-bottom: 2.5rem;
+    }
+    h1 {
+        font-size: 2.1rem;
+    }
+    .subtitle {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    .upload-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+    .upload-box {
+        min-height: 240px;
+        padding: 2rem 1.5rem;
+        border-radius: 1.25rem;
+    }
+    .upload-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 1rem;
+    }
+    .upload-text {
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+    }
+    .preview-img {
+        max-height: 160px;
+        margin-bottom: 1rem;
+    }
+    .upload-actions {
+        margin-bottom: 1.25rem;
+    }
+    .btn-secondary {
+        flex: 0 0 auto;
+        min-width: 140px;
+    }
+    #resultsSection {
+        margin-top: 3rem;
+    }
+    .rating-card {
+        padding: 1.75rem;
+        margin-bottom: 2rem;
+    }
+    .rating-value {
+        font-size: 1.75rem;
+    }
+    .size-percent,
+    .metric-value {
+        font-size: 2rem;
+    }
+    .info-section {
+        padding: 1.75rem;
+        margin-bottom: 2rem;
+    }
+    .suggestion-box {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .glossary {
+        padding-top: 2rem;
+        margin-top: 2rem;
+    }
 }
 
 svg {

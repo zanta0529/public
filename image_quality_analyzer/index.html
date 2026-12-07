@@ -2,7 +2,7 @@
 <html lang="zh-TW" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <title>圖片壓縮品質分析工具</title>
         <meta
             name="description"
@@ -22,58 +22,59 @@
         <link rel="icon" href="./logo.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="./logo.svg" />
         <link rel="manifest" href="./manifest.webmanifest" />
-        <link rel="stylesheet" href="./styles.css" />
+        <link rel="stylesheet" href="./style/styles.css" />
         <script src="./script/registerSW.js" defer></script>
         <script src="./script/app.js" defer></script>
     </head>
     <body>
-        <!-- 主題切換按鈕 (純 SVG 設計，防字型空白問題) -->
-        <button
-            id="themeToggleBtn"
-            type="button"
-            class="theme-toggle-btn"
-            title="切換為淺色模式"
-            aria-label="切換為淺色模式"
-        >
-            <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                id="themeIcon"
-            >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M16.243 16.243l.707.707M7.757 7.757l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
-                ></path>
-            </svg>
-        </button>
-
         <div class="container">
             <header>
-                <div class="title-container">
-                    <!-- 📊 (品質分析標題) 以 100% 相容的 SVG 向量圖取代 emoji -->
-                    <svg
-                        aria-hidden="true"
-                        class="header-icon"
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                <div class="header-top">
+                    <div class="title-container">
+                        <!-- 📊 (品質分析標題) 以 100% 相容的 SVG 向量圖取代 emoji -->
+                        <svg
+                            aria-hidden="true"
+                            class="header-icon"
+                            width="28"
+                            height="28"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <h1>圖片壓縮品質分析工具</h1>
+                    </div>
+                    <!-- 主題切換按鈕 (純 SVG 設計，防字型空白問題) -->
+                    <button
+                        id="themeToggleBtn"
+                        type="button"
+                        class="theme-toggle-btn"
+                        title="切換為淺色模式"
+                        aria-label="切換為淺色模式"
                     >
-                        <line x1="18" y1="20" x2="18" y2="10"></line>
-                        <line x1="12" y1="20" x2="12" y2="4"></line>
-                        <line x1="6" y1="20" x2="6" y2="14"></line>
-                    </svg>
-                    <h1>圖片壓縮品質分析工具</h1>
+                        <svg
+                            aria-hidden="true"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            id="themeIcon"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M16.243 16.243l.707.707M7.757 7.757l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+                            ></path>
+                        </svg>
+                    </button>
                 </div>
                 <p class="subtitle">採用學術級 MSE、PSNR、SSIM 指標量化對比分析圖片壓縮前後的畫質損失</p>
             </header>
@@ -97,11 +98,15 @@
                             ></path>
                         </svg>
                         <span class="upload-text">上傳原始圖片</span>
-                        <span class="upload-hint">點擊或將圖片拖曳至此</span>
+                        <span class="upload-hint">
+                            <span class="hint-touch">點此從相簿或檔案選取圖片</span>
+                            <span class="hint-desktop">點擊或將圖片拖曳至此</span>
+                        </span>
                     </div>
                     <div class="preview-container">
                         <img class="preview-img" alt="原始圖片預覽" />
                         <p id="originalName" class="file-name"></p>
+                        <span class="replace-hint">點擊可更換圖片</span>
                     </div>
                     <input type="file" accept="image/*" id="originalInput" />
                 </label>
@@ -123,14 +128,60 @@
                             ></path>
                         </svg>
                         <span class="upload-text">上傳壓縮圖片</span>
-                        <span class="upload-hint">點擊或將圖片拖曳至此</span>
+                        <span class="upload-hint">
+                            <span class="hint-touch">點此從相簿或檔案選取圖片</span>
+                            <span class="hint-desktop">點擊或將圖片拖曳至此</span>
+                        </span>
                     </div>
                     <div class="preview-container">
                         <img class="preview-img" alt="壓縮圖片預覽" />
                         <p id="compressedName" class="file-name"></p>
+                        <span class="replace-hint">點擊可更換圖片</span>
                     </div>
                     <input type="file" accept="image/*" id="compressedInput" />
                 </label>
+            </div>
+
+            <!-- 快捷操作列 -->
+            <div id="uploadActions" class="upload-actions" hidden>
+                <button id="swapBtn" type="button" class="btn-secondary" disabled>
+                    <svg
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                    <span>互換兩圖</span>
+                </button>
+                <button id="clearBtn" type="button" class="btn-secondary btn-secondary-danger">
+                    <svg
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                    </svg>
+                    <span>清空重設</span>
+                </button>
             </div>
 
             <!-- 頁內錯誤提示橫幅 -->
@@ -168,17 +219,26 @@
                 <!-- 數據卡片網格 -->
                 <div class="metrics-grid">
                     <div class="metric-card psnr">
-                        <h3 class="metric-label">PSNR（峰值訊噪比）</h3>
+                        <div class="metric-header">
+                            <h3 class="metric-label">PSNR（峰值訊噪比）</h3>
+                            <span class="metric-hint">愈大愈好</span>
+                        </div>
                         <p class="metric-value" id="psnrValue">0 dB</p>
                         <p class="metric-desc" id="psnrDesc">--</p>
                     </div>
                     <div class="metric-card ssim">
-                        <h3 class="metric-label">SSIM（結構相似性）</h3>
+                        <div class="metric-header">
+                            <h3 class="metric-label">SSIM（結構相似性）</h3>
+                            <span class="metric-hint">愈接近 1 愈好</span>
+                        </div>
                         <p class="metric-value" id="ssimValue">0</p>
                         <p class="metric-desc" id="ssimDesc">--</p>
                     </div>
                     <div class="metric-card mse">
-                        <h3 class="metric-label">MSE（均方誤差）</h3>
+                        <div class="metric-header">
+                            <h3 class="metric-label">MSE（均方誤差）</h3>
+                            <span class="metric-hint">愈小愈好</span>
+                        </div>
                         <p class="metric-value" id="mseValue">0</p>
                         <p class="metric-desc" id="mseDesc">--</p>
                     </div>
@@ -301,7 +361,7 @@
                             <span>MSE (均方誤差)</span>
                         </div>
                         <p class="glossary-desc">
-                            計算兩圖對應像素通道數值差異的均方值（若含透明通道則一併納入 Alpha
+                            計算兩圖對應像素的視覺均方誤差（含透明通道時統一以白底預乘合成後計算 RGB
                             差異）。數值越低越接近原圖。
                         </p>
                     </div>

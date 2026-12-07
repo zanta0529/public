@@ -5,14 +5,19 @@
     let originalFile = null;
     let compressedFile = null;
     const previewObjectUrls = { original: null, compressed: null };
+    const fileDimensions = { original: null, compressed: null };
     let activeWorker = null;
     let analysisRequestId = 0;
     let isAnalyzing = false;
     let hasValidResult = false;
+    let slotTokenCounter = 0;
 
     const analyzeBtn = document.getElementById("analyzeBtn");
     const errorAlert = document.getElementById("errorAlert");
     const resultsSection = document.getElementById("resultsSection");
+    const uploadActions = document.getElementById("uploadActions");
+    const swapBtn = document.getElementById("swapBtn");
+    const clearBtn = document.getElementById("clearBtn");
 
     function safeGetStorage(key, fallback) {
         try {
@@ -28,6 +33,36 @@
         } catch {
             // 隱私模式或儲存空間受限時靜默略過
         }
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes < 1024) {
+            return `${bytes} B`;
+        }
+        if (bytes < 1024 * 1024) {
+            return `${(bytes / 1024).toFixed(2)} KB`;
+        }
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function isHeicFile(file) {
+        if (!file) return false;
+        const type = (file.type || "").toLowerCase();
+        const name = (file.name || "").toLowerCase();
+        return type === "image/heic" || type === "image/heif" || name.endsWith(".heic") || name.endsWith(".heif");
+    }
+
+    function getDimensionMismatchMessage(w1, h1, w2, h2) {
+        if (w1 <= 0 || h1 <= 0 || w2 <= 0 || h2 <= 0) {
+            return "圖片尺寸無效（寬或高為 0），無法進行分析。";
+        }
+        if (w1 !== w2 || h1 !== h2) {
+            if (w1 === h2 && h1 === w2 && w1 !== h1) {
+                return `兩張圖片的寬高恰好互換（${w1}×${h1} 與 ${w2}×${h2}），疑似旋轉方向（EXIF）不一致，請先統一方向後再比對。`;
+            }
+            return `兩張圖片的解析度（${w1}×${h1} 與 ${w2}×${h2}）必須完全相同，否則無法進行比對。`;
+        }
+        return null;
     }
 
     function showError(message) {
@@ -52,16 +87,17 @@
         }
     }
 
+    function revokePreviewUrl(type) {
+        if (previewObjectUrls[type]) {
+            URL.revokeObjectURL(previewObjectUrls[type]);
+            previewObjectUrls[type] = null;
+        }
+    }
+
     window.addEventListener("pagehide", () => {
         cleanupActiveWorker();
-        if (previewObjectUrls.original) {
-            URL.revokeObjectURL(previewObjectUrls.original);
-            previewObjectUrls.original = null;
-        }
-        if (previewObjectUrls.compressed) {
-            URL.revokeObjectURL(previewObjectUrls.compressed);
-            previewObjectUrls.compressed = null;
-        }
+        revokePreviewUrl("original");
+        revokePreviewUrl("compressed");
     });
 
     // 主題切換邏輯
@@ -96,11 +132,99 @@
         }
     }
 
+    function updateSlotBadge(type, nameId) {
+        const file = type === "original" ? originalFile : compressedFile;
+        const nameDisplay = document.getElementById(nameId);
+        if (!file) {
+            nameDisplay.textContent = "";
+            return;
+        }
+        const dim = fileDimensions[type];
+        const sizeText = formatFileSize(file.size);
+        nameDisplay.textContent = dim
+            ? `✓ ${file.name} (${dim.width}×${dim.height} · ${sizeText})`
+            : `✓ ${file.name} (${sizeText})`;
+    }
+
+    function checkDimensionPreviewWarning() {
+        const d1 = fileDimensions.original;
+        const d2 = fileDimensions.compressed;
+        if (d1 && d2) {
+            const mismatchMsg = getDimensionMismatchMessage(d1.width, d1.height, d2.width, d2.height);
+            if (mismatchMsg) {
+                showError(mismatchMsg);
+                return;
+            }
+        }
+        clearError();
+    }
+
+    function renderSlot(type, zoneId, nameId) {
+        const file = type === "original" ? originalFile : compressedFile;
+        const zone = document.getElementById(zoneId);
+        const placeholder = zone.querySelector(".upload-placeholder");
+        const previewContainer = zone.querySelector(".preview-container");
+        const previewImg = zone.querySelector(".preview-img");
+        const token = String(++slotTokenCounter);
+        previewImg.dataset.fileToken = token;
+
+        if (!file || !previewObjectUrls[type]) {
+            previewImg.removeAttribute("src");
+            previewImg.onload = null;
+            previewImg.onerror = null;
+            placeholder.style.display = "flex";
+            previewContainer.style.display = "none";
+            updateSlotBadge(type, nameId);
+            return;
+        }
+
+        placeholder.style.display = "none";
+        previewContainer.style.display = "flex";
+        updateSlotBadge(type, nameId);
+
+        previewImg.onload = () => {
+            if (previewImg.dataset.fileToken !== token) return;
+            const width = previewImg.naturalWidth;
+            const height = previewImg.naturalHeight;
+            fileDimensions[type] = width > 0 && height > 0 ? { width, height } : null;
+            updateSlotBadge(type, nameId);
+            checkDimensionPreviewWarning();
+        };
+
+        previewImg.onerror = () => {
+            if (previewImg.dataset.fileToken !== token) return;
+            fileDimensions[type] = null;
+            if (isHeicFile(file)) {
+                showError("目前瀏覽器不支援直接預覽／解碼 HEIC/HEIF 格式，請先轉存為 JPG、PNG 或 WebP。");
+            }
+        };
+
+        previewImg.src = previewObjectUrls[type];
+    }
+
+    function updateUploadControls() {
+        const hasAny = Boolean(originalFile || compressedFile);
+        const hasBoth = Boolean(originalFile && compressedFile);
+
+        uploadActions.hidden = !hasAny;
+        swapBtn.disabled = !hasBoth || isAnalyzing;
+        analyzeBtn.disabled = !hasBoth || isAnalyzing;
+
+        if (!isAnalyzing) {
+            analyzeBtn.querySelector("span").textContent = hasBoth ? "開始分析品質" : "開始分析品質";
+        }
+    }
+
     // 統一處理檔案選擇與樣式/圖片預覽反饋
     function handleFileSelection(file, type, nameId, zoneId) {
         if (!file) return;
 
-        if (!file.type.startsWith("image/")) {
+        if (isHeicFile(file)) {
+            showError("目前瀏覽器不支援直接分析 HEIC/HEIF 格式，請先轉存為 JPG、PNG 或 WebP 後再上傳。");
+            return;
+        }
+
+        if (file.type && !file.type.startsWith("image/")) {
             showError("請上傳圖片檔案");
             return;
         }
@@ -117,31 +241,12 @@
         if (type === "original") originalFile = file;
         else compressedFile = file;
 
-        // 取得該上傳區與圖片預覽相關 DOM 元件
-        const zone = document.getElementById(zoneId);
-        const placeholder = zone.querySelector(".upload-placeholder");
-        const previewContainer = zone.querySelector(".preview-container");
-        const previewImg = zone.querySelector(".preview-img");
+        fileDimensions[type] = null;
+        revokePreviewUrl(type);
+        previewObjectUrls[type] = URL.createObjectURL(file);
 
-        // 釋放前一次預覽 Blob URL 並建立新預覽圖
-        if (previewObjectUrls[type]) {
-            URL.revokeObjectURL(previewObjectUrls[type]);
-        }
-        const objectUrl = URL.createObjectURL(file);
-        previewObjectUrls[type] = objectUrl;
-        previewImg.src = objectUrl;
-
-        // 隱藏 Icon 與文字，顯示圖片預覽
-        placeholder.style.display = "none";
-        previewContainer.style.display = "flex";
-
-        const nameDisplay = document.getElementById(nameId);
-        nameDisplay.textContent = `✓ ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
-
-        if (originalFile && compressedFile) {
-            analyzeBtn.disabled = false;
-            analyzeBtn.querySelector("span").textContent = "開始分析品質";
-        }
+        renderSlot(type, zoneId, nameId);
+        updateUploadControls();
     }
 
     // 拖曳與點擊設定
@@ -195,6 +300,46 @@
     setupInteraction("dropZoneOriginal", "originalInput", "originalName", "original");
     setupInteraction("dropZoneCompressed", "compressedInput", "compressedName", "compressed");
 
+    // 互換兩圖
+    swapBtn.addEventListener("click", () => {
+        if (!originalFile || !compressedFile || isAnalyzing) return;
+
+        [originalFile, compressedFile] = [compressedFile, originalFile];
+        [previewObjectUrls.original, previewObjectUrls.compressed] = [
+            previewObjectUrls.compressed,
+            previewObjectUrls.original,
+        ];
+        [fileDimensions.original, fileDimensions.compressed] = [fileDimensions.compressed, fileDimensions.original];
+
+        hideResults();
+        renderSlot("original", "dropZoneOriginal", "originalName");
+        renderSlot("compressed", "dropZoneCompressed", "compressedName");
+        checkDimensionPreviewWarning();
+        updateUploadControls();
+    });
+
+    // 清空重設
+    clearBtn.addEventListener("click", () => {
+        if (isAnalyzing) {
+            analysisRequestId += 1;
+            cleanupActiveWorker();
+            isAnalyzing = false;
+        }
+
+        originalFile = null;
+        compressedFile = null;
+        fileDimensions.original = null;
+        fileDimensions.compressed = null;
+        revokePreviewUrl("original");
+        revokePreviewUrl("compressed");
+
+        hideResults();
+        clearError();
+        renderSlot("original", "dropZoneOriginal", "originalName");
+        renderSlot("compressed", "dropZoneCompressed", "compressedName");
+        updateUploadControls();
+    });
+
     // 分析按鈕點擊事件
     analyzeBtn.addEventListener("click", async () => {
         if (!originalFile || !compressedFile || isAnalyzing) return;
@@ -204,12 +349,15 @@
         const currentRequestId = ++analysisRequestId;
         isAnalyzing = true;
         clearError();
-
-        analyzeBtn.disabled = true;
-        analyzeBtn.querySelector("span").textContent = "分析比對中...";
+        updateUploadControls();
+        analyzeBtn.querySelector("span").textContent = "分析比對中... 0%";
 
         try {
-            const result = await performAnalysis(origSnapshot, compSnapshot, currentRequestId);
+            const result = await performAnalysis(origSnapshot, compSnapshot, currentRequestId, (percent) => {
+                if (currentRequestId === analysisRequestId) {
+                    analyzeBtn.querySelector("span").textContent = `分析比對中... ${percent}%`;
+                }
+            });
             if (currentRequestId !== analysisRequestId) return;
 
             updateUI(
@@ -233,13 +381,13 @@
         } finally {
             if (currentRequestId === analysisRequestId) {
                 isAnalyzing = false;
-                analyzeBtn.disabled = !(originalFile && compressedFile);
+                updateUploadControls();
                 analyzeBtn.querySelector("span").textContent = hasValidResult ? "重新分析" : "開始分析品質";
             }
         }
     });
 
-    // 載入圖片 Promise（直接透過 Blob URL 載入並於完成後立即釋放）
+    // 舊瀏覽器 Fallback 用：透過 Blob URL 載入圖片並立即釋放
     function loadImage(file) {
         return new Promise((resolve, reject) => {
             const img = new Image();
@@ -250,7 +398,13 @@
             };
             img.onerror = () => {
                 URL.revokeObjectURL(objectUrl);
-                reject(new Error("圖片載入失敗"));
+                if (isHeicFile(file)) {
+                    reject(
+                        new Error("目前瀏覽器不支援直接解碼 HEIC/HEIF 格式，請先轉存為 JPG、PNG 或 WebP 後再分析。"),
+                    );
+                    return;
+                }
+                reject(new Error("圖片載入失敗，請確認檔案格式正確。"));
             };
             img.src = objectUrl;
         });
@@ -273,7 +427,7 @@
         return imageData;
     }
 
-    async function performAnalysis(origFile, compFile, requestId) {
+    async function runFallbackBufferAnalysis(worker, origFile, compFile, requestId) {
         const [img1, img2] = await Promise.all([loadImage(origFile), loadImage(compFile)]);
         if (requestId !== analysisRequestId) {
             throw new Error("分析已取消");
@@ -284,24 +438,64 @@
         const width2 = img2.naturalWidth || img2.width;
         const height2 = img2.naturalHeight || img2.height;
 
-        if (width !== width2 || height !== height2) {
-            throw new Error("兩張圖片的解析度（寬 x 高）必須完全相同，否則無法進行比對。");
+        const mismatchMsg = getDimensionMismatchMessage(width, height, width2, height2);
+        if (mismatchMsg) {
+            throw new Error(mismatchMsg);
         }
 
         const data1 = getImageData(img1).data;
         const data2 = getImageData(img2).data;
+
+        worker.postMessage({ type: "analyze-buffers", data1: data1.buffer, data2: data2.buffer, width, height }, [
+            data1.buffer,
+            data2.buffer,
+        ]);
+    }
+
+    function performAnalysis(origFile, compFile, requestId, onProgress) {
         const reduction = origFile.size > 0 ? ((origFile.size - compFile.size) / origFile.size) * 100 : 0;
 
         return new Promise((resolve, reject) => {
             cleanupActiveWorker();
 
-            const worker = new Worker("./analyzer-worker.js");
+            const worker = new Worker("./script/analyzer-worker.js");
             activeWorker = worker;
 
             worker.onmessage = function (e) {
-                const { mse, psnr, ssim } = e.data;
-                cleanupActiveWorker();
-                resolve({ mse, psnr, ssim, reduction, width, height });
+                const msg = e.data || {};
+
+                if (msg.type === "progress") {
+                    if (typeof onProgress === "function") {
+                        onProgress(msg.percent);
+                    }
+                    return;
+                }
+
+                if (msg.type === "fallback-required") {
+                    runFallbackBufferAnalysis(worker, origFile, compFile, requestId).catch((err) => {
+                        cleanupActiveWorker();
+                        reject(err);
+                    });
+                    return;
+                }
+
+                if (msg.type === "error") {
+                    cleanupActiveWorker();
+                    reject(new Error(msg.message || "分析計算失敗。"));
+                    return;
+                }
+
+                if (msg.type === "result") {
+                    cleanupActiveWorker();
+                    resolve({
+                        mse: msg.mse,
+                        psnr: msg.psnr,
+                        ssim: msg.ssim,
+                        reduction,
+                        width: msg.width,
+                        height: msg.height,
+                    });
+                }
             };
 
             worker.onerror = function () {
@@ -309,12 +503,7 @@
                 reject(new Error("分析計算時發生 Worker 錯誤。"));
             };
 
-            // 直接將 Uint8ClampedArray 的 buffer 作為 Transferable Objects 進行零複製傳遞
-            // 傳入後主執行緒中該 buffer 會被釋放，有助於降低大圖記憶體佔用
-            worker.postMessage({ data1: data1.buffer, data2: data2.buffer, width, height }, [
-                data1.buffer,
-                data2.buffer,
-            ]);
+            worker.postMessage({ type: "analyze-files", file1: origFile, file2: compFile });
         });
     }
 
@@ -333,19 +522,19 @@
             sizeStatLabel.textContent = "體積減少 Size";
             sizeReductionEl.textContent = `${reduction.toFixed(2)}%`;
             infoSavedLabel.textContent = "省下空間 (Space Saved)";
-            infoSavedEl.textContent = `${(savedBytes / 1024).toFixed(2)} KB`;
+            infoSavedEl.textContent = formatFileSize(savedBytes);
             infoSavedEl.style.color = "var(--success)";
         } else {
             sizeStatLabel.textContent = "體積增加 Size";
             sizeReductionEl.textContent = `+${Math.abs(reduction).toFixed(2)}%`;
             infoSavedLabel.textContent = "體積增加 (Size Increased)";
-            infoSavedEl.textContent = `+${(Math.abs(savedBytes) / 1024).toFixed(2)} KB`;
+            infoSavedEl.textContent = `+${formatFileSize(Math.abs(savedBytes))}`;
             infoSavedEl.style.color = "var(--warning)";
         }
 
         document.getElementById("imgDimensions").textContent = `${width} × ${height} px`;
-        document.getElementById("infoOrigSize").textContent = (origFile.size / 1024).toFixed(2) + " KB";
-        document.getElementById("infoCompSize").textContent = (compFile.size / 1024).toFixed(2) + " KB";
+        document.getElementById("infoOrigSize").textContent = formatFileSize(origFile.size);
+        document.getElementById("infoCompSize").textContent = formatFileSize(compFile.size);
 
         const ratingCard = document.getElementById("ratingCard");
         const ratingValue = document.getElementById("ratingValue");
@@ -357,7 +546,11 @@
         const warningSvg = `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: var(--warning); margin-right: 0.5rem; vertical-align: text-bottom; flex-shrink: 0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>`;
         const dangerSvg = `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: var(--danger); margin-right: 0.5rem; vertical-align: text-bottom; flex-shrink: 0;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
-        if (psnr >= 40 && ssim >= 0.98) {
+        if (mse === 0 && origFile.size === compFile.size) {
+            qualityText = "優秀 (完全相同)";
+            ratingCard.setAttribute("data-quality", "excellent");
+            suggestionHTML = `<div style="display: flex; align-items: flex-start; gap: 0.25rem;">${successSvg}<span><b>兩張圖片的像素內容與檔案大小完全一致</b>，請確認是否選到同一張圖片，或是該壓縮為完全無損且未改變位元資料。</span></div>`;
+        } else if (psnr >= 40 && ssim >= 0.98) {
             qualityText = "優秀 (Excellent)";
             ratingCard.setAttribute("data-quality", "excellent");
             suggestionHTML = `<div style="display: flex; align-items: flex-start; gap: 0.25rem;">${successSvg}<span><b>畫質達到極致「視覺無損」等級</b>。MSE 低且 PSNR 突破 40 dB，代表像素差異完全無法被肉眼察覺，適合要求苛刻的專業儲存用途。</span></div>`;
@@ -378,12 +571,30 @@
         ratingValue.innerHTML = `<span class="rating-value-text">${qualityText}</span>`;
         document.getElementById("suggestionText").innerHTML = suggestionHTML;
 
-        // 更新各指標個別評分描述 (移除了 emoji，避免在特定系統顯示為白色方塊)
+        // 4 級單項指標描述（與整體評級門檻對齊）
         document.getElementById("psnrDesc").textContent =
-            psnr >= 40 ? "優秀 (視覺無損)" : psnr >= 30 ? "可接受 (有些微失真)" : "較差 (噪訊明顯)";
+            psnr >= 40
+                ? "優秀 (視覺無損)"
+                : psnr >= 35
+                  ? "良好 (畫質均衡)"
+                  : psnr >= 30
+                    ? "可接受 (有些微失真)"
+                    : "較差 (噪訊明顯)";
         document.getElementById("ssimDesc").textContent =
-            ssim >= 0.98 ? "優秀 (結構一致)" : ssim >= 0.9 ? "可接受 (邊緣稍模糊)" : "較差 (結構破壞)";
+            ssim >= 0.98
+                ? "優秀 (結構一致)"
+                : ssim >= 0.95
+                  ? "良好 (細節保留佳)"
+                  : ssim >= 0.9
+                    ? "可接受 (邊緣稍模糊)"
+                    : "較差 (結構破壞)";
         document.getElementById("mseDesc").textContent =
-            mse <= 50 ? "優秀 (物理色差極低)" : mse <= 200 ? "可接受 (有輕微色偏)" : "較差 (像素差值顯著)";
+            mse <= 50
+                ? "優秀 (物理色差極低)"
+                : mse <= 100
+                  ? "良好 (色差輕微)"
+                  : mse <= 200
+                    ? "可接受 (有輕微色偏)"
+                    : "較差 (像素差值顯著)";
     }
 })();

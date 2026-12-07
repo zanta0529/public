@@ -1,14 +1,14 @@
 const CACHE_PREFIX = "image-quality-analyzer-";
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v5`;
 
 const CORE_ASSETS = [
     "./",
     "./index.html",
-    "./styles.css",
-    "./app.js",
-    "./analyzer-worker.js",
+    "./style/styles.css",
+    "./script/app.js",
+    "./script/analyzer-worker.js",
+    "./script/registerSW.js",
     "./manifest.webmanifest",
-    "./registerSW.js",
     "./logo.svg",
     "./logo-maskable.svg",
 ];
