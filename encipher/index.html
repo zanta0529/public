@@ -4,12 +4,19 @@
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="基於 JWE (RFC 7516) 標準的純客戶端零知識加解密工具，支援離線本機運算。" />
+    <meta name="theme-color" id="themeColorMeta" content="#0b0f19" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Encipher" />
     <title>Encipher v4.2 - JWE 進階加密、解密器</title>
-    <link rel="icon" href="/public/encipher/logo.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/public/encipher/logo.svg" />
-    <script type="module" crossorigin src="/public/encipher/assets/index-CWYmhrmU.js"></script>
-    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-ByNb4tPQ.css">
-  <link rel="manifest" href="/public/encipher/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/public/encipher/registerSW.js"></script></head>
+    <link rel="icon" href="/public/encipher/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/public/encipher/logo.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/public/encipher/apple-touch-icon-180x180.png" />
+    <script type="module" crossorigin src="/public/encipher/assets/index-CyhmB5qf.js"></script>
+    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-B_kRE9gO.css">
+  <link rel="manifest" href="/public/encipher/manifest.webmanifest"></head>
   <body>
 
     <div class="container">
@@ -36,12 +43,36 @@
             <div class="brand-title-row">
               <h1>Encipher</h1>
               <span class="badge">v4.2</span>
-              <span class="local-pill">100% 本機零知識</span>
+              <span id="networkStatusPill" class="local-pill">100% 本機零知識</span>
             </div>
             <p class="subtitle">基於 JWE (RFC 7516) 標準的純客戶端加解密工具</p>
           </div>
         </div>
         <div class="topbar-actions">
+          <button
+            id="pwaInstallBtn"
+            type="button"
+            class="icon-btn"
+            title="安裝應用程式"
+            aria-label="安裝應用程式"
+            hidden
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
           <button
             id="specsDialogBtn"
             type="button"
@@ -76,6 +107,15 @@
       </header>
 
       <main class="main-content">
+        <!-- PWA 新版本更新提示橫幅 -->
+        <div id="pwa-update-banner" class="pwa-update-banner" role="region" aria-label="應用程式更新通知" hidden>
+          <span class="pwa-update-text">發現新版本，可立即重新載入以套用更新。</span>
+          <div class="pwa-update-actions">
+            <button id="pwaUpdateBtn" type="button" class="primary-btn btn-xs">立即更新</button>
+            <button id="pwaDismissBtn" type="button" class="secondary btn-xs">稍後</button>
+          </div>
+        </div>
+
         <!-- 主要加解密卡片 -->
         <section class="card main-card">
           <div class="card-content">
