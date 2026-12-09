@@ -2,211 +2,342 @@
 <html lang="zh-Hant" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Encipher v4.2 - JWE 進階加密、解密器</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" href="/public/encipher/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/public/encipher/logo.svg" />
-    <script src="/public/encipher/argon2-bundled.min.js"></script>
-    <script type="module" crossorigin src="/public/encipher/assets/index-xk_OX_CS.js"></script>
-    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-C-Hh87yp.css">
+    <script type="module" crossorigin src="/public/encipher/assets/index-CWYmhrmU.js"></script>
+    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-ByNb4tPQ.css">
   <link rel="manifest" href="/public/encipher/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/public/encipher/registerSW.js"></script></head>
   <body>
-    <!-- 背景裝飾光暈 -->
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-
-
-    <!-- 主題切換按鈕 -->
-    <button id="themeToggleBtn" class="fab" title="切換主題">🌙</button>
 
     <div class="container">
-      <header class="app-header">
-        <div class="logo-area">
-          <span class="logo-icon">🔐</span>
-          <h1>Encipher <span class="badge">v4.2</span></h1>
-        </div>
-        <p class="subtitle">基於 AES-256-GCM (JWE) 標準的純客戶端本機加解密工具</p>
-      </header>
-
-      <!-- 技術規格與關於本工具 -->
-      <div class="accordion">
-        <div class="accordion-item">
-          <button class="accordion-header" aria-expanded="false">
-            <span class="header-title">ℹ️ 關於本工具 & 技術規格</span>
-          </button>
-          <div class="accordion-content" aria-hidden="true">
-            <div class="info-grid">
-              <div class="info-card">
-                <h4>🛠️ 工具用途</h4>
-                <p>
-                  這是一個純客戶端 (Client-side)
-                  的加密與解密工具，所有運算都在您的瀏覽器本機完成，資料絕不上傳，確保隱私安全。支援加密敏感文字或小型檔案，產生符合
-                  <strong>JWE (JSON Web Encryption)</strong> 標準的密文。
-                </p>
-              </div>
-              <div class="info-card">
-                <h4>⚠️ 版本相容性</h4>
-                <p>
-                  此版本採用 <strong>JWE Compact Serialization</strong> 格式。與 v3.0 之前的版本不相容。在 JWE Protected
-                  Header 中新增了 <code>app: "encipher"</code> 與 <code>v: 4</code> 參數以識別密文來源。
-                </p>
-              </div>
+      <!-- 精簡頂部導覽列 -->
+      <header class="app-topbar">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <rect x="9" y="10" width="6" height="5" rx="1" />
+              <path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>Encipher</h1>
+              <span class="badge">v4.2</span>
+              <span class="local-pill">100% 本機零知識</span>
             </div>
-
-            <h4>⚙️ 技術規格 (v4.2)</h4>
-            <ul class="specs-list">
-              <li><strong>加密格式：</strong> JWE Compact Serialization (符合 RFC 7516 標準)。</li>
-              <li>
-                <strong>金鑰管理 (alg)：</strong>
-                <ul>
-                  <li><code>dir</code> (Direct Encryption) + <code>Argon2id</code> KDF (最高安全，預設)。</li>
-                  <li><code>PBES2-HS512+A256KW</code> (符合 RFC 7518 標準，最高相容)。</li>
-                </ul>
-              </li>
-              <li><strong>對稱加密 (enc)：</strong> 固定採用 <code>A256GCM</code> (AES-256-GCM)。</li>
-              <li>
-                <strong>額外標頭：</strong> <code>app: "encipher"</code> 與 <code>v: 4</code> (作為 AAD 驗證資料)。
-              </li>
-            </ul>
-
-            <details class="dev-details">
-              <summary>💻 給開發者的話：實作相容的解密器</summary>
-              <div class="dev-details-content">
-                <p>我們建議使用成熟的 JOSE / JWE 函式庫 (例如 Node.js 的 <code>jose</code>) 進行解密：</p>
-                <ol>
-                  <li>解析 JWE Protected Header 取得 <code>alg</code>。</li>
-                  <li>
-                    <strong>若為 <code>dir</code></strong
-                    >：讀取 <code>kdf</code> ("Argon2id"), <code>salt</code>, <code>t</code>, <code>m</code>,
-                    <code>p</code> 參數，並使用 Argon2id 衍生出 32-byte 金鑰，搭配 Header 作為 AAD 進行解密驗證。
-                  </li>
-                  <li>
-                    <strong>若為 <code>PBES2-HS512+A256KW</code></strong
-                    >：直接將密碼傳入 JWE 解密函式，函式庫會自動處理金鑰解包。
-                  </li>
-                </ol>
-              </div>
-            </details>
+            <p class="subtitle">基於 JWE (RFC 7516) 標準的純客戶端加解密工具</p>
           </div>
         </div>
-      </div>
+        <div class="topbar-actions">
+          <button
+            id="specsDialogBtn"
+            type="button"
+            class="icon-btn"
+            title="關於本工具與技術規格"
+            aria-label="關於本工具與技術規格"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </button>
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="icon-btn"
+            title="切換深色與淺色主題"
+            aria-label="切換深色與淺色主題"
+          ></button>
+        </div>
+      </header>
 
       <main class="main-content">
         <!-- 主要加解密卡片 -->
         <section class="card main-card">
-          <div class="card-header-bar">
-            <h2>🛡️ 資料安全加解密</h2>
-          </div>
           <div class="card-content">
-            <!-- 模式切換：文字/檔案 -->
-            <div id="appModeSelector" class="option-group mode-selector-group">
-              <div class="option selected" data-app-mode="text"><span class="icon">📃</span>純文字模式</div>
-              <div class="option" data-app-mode="file"><span class="icon">💾</span>檔案模式</div>
+            <!-- 操作方向切換：加密 / 解密 -->
+            <div id="modeSelector" class="option-group mode-selector-group" role="tablist" aria-label="操作模式">
+              <button type="button" class="option selected" role="tab" aria-selected="true" data-mode="encrypt">
+                <svg
+                  class="opt-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>加密</span>
+              </button>
+              <button type="button" class="option" role="tab" aria-selected="false" data-mode="decrypt">
+                <svg
+                  class="opt-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                </svg>
+                <span>解密</span>
+              </button>
+            </div>
+
+            <!-- 資料類型切換：純文字 / 檔案 -->
+            <div id="appModeSelector" class="option-group sub-selector-group" role="tablist" aria-label="資料類型">
+              <button type="button" class="option selected" role="tab" aria-selected="true" data-app-mode="text">
+                <svg
+                  class="opt-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>純文字模式</span>
+              </button>
+              <button type="button" class="option" role="tab" aria-selected="false" data-app-mode="file">
+                <svg
+                  class="opt-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>檔案模式</span>
+              </button>
+            </div>
+
+            <!-- 共用加密演算法與 KDF 設定面板（文字加密與檔案加密皆共用） -->
+            <div id="encrypt-settings-panel" class="encrypt-settings-panel">
+              <div class="config-bar">
+                <div class="current-config-display" id="currentConfigDisplay">
+                  目前設定：<span id="display-algo">AES-256-GCM</span> + <span id="display-kdf">Argon2id</span>
+                </div>
+                <div id="kdfPresetGroup" class="preset-group" role="group" aria-label="安全性預設檔">
+                  <button type="button" class="preset-pill" data-preset="mobile-fast">行動快速 (64 MB)</button>
+                  <button type="button" class="preset-pill active" data-preset="balanced">標準平衡 (256 MB)</button>
+                  <button type="button" class="preset-pill" data-preset="pbes2-compat">高相容 (PBES2)</button>
+                </div>
+              </div>
+
+              <details class="advanced-settings-details">
+                <summary class="advanced-summary">進階演算法與 KDF 參數設定</summary>
+                <div class="advanced-settings-content">
+                  <div class="form-group">
+                    <label id="algo-group-label">加密演算法 (enc)</label>
+                    <div
+                      id="algoSelectionGroup"
+                      class="option-group grid-options"
+                      role="radiogroup"
+                      aria-labelledby="algo-group-label"
+                    >
+                      <button
+                        type="button"
+                        class="option selected"
+                        role="radio"
+                        aria-checked="true"
+                        data-value="A256GCM"
+                        title="AES-256-GCM (JWE Standard)"
+                      >
+                        AES-256-GCM
+                      </button>
+                      <button
+                        type="button"
+                        class="option"
+                        role="radio"
+                        aria-checked="false"
+                        data-value="C20P"
+                        title="ChaCha20-Poly1305 (跨平台支援)"
+                      >
+                        ChaCha20-Poly1305
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label id="kdf-group-label">金鑰管理模式 (KDF)</label>
+                    <div
+                      id="kdfSelectionGroup"
+                      class="option-group grid-options"
+                      role="radiogroup"
+                      aria-labelledby="kdf-group-label"
+                    >
+                      <button
+                        type="button"
+                        class="option selected"
+                        role="radio"
+                        aria-checked="true"
+                        data-value="Argon2id"
+                        title="最高安全模式 (建議)"
+                      >
+                        Argon2id (高安全)
+                      </button>
+                      <button
+                        type="button"
+                        class="option"
+                        role="radio"
+                        aria-checked="false"
+                        data-value="PBES2-HS512+A256KW"
+                        title="最高相容模式 (符合 RFC 7518)"
+                      >
+                        PBES2 (高相容)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Argon2id 參數 -->
+                  <div class="kdf-params-section" data-kdf="Argon2id">
+                    <div class="message-block hint-note">
+                      Argon2 記憶體與迭代次數越高越安全，但行動裝置建議維持 64–256 MB 以避免記憶體不足。
+                    </div>
+                    <div class="param-grid">
+                      <div class="form-group">
+                        <label for="argon2-memory">記憶體 (MB)</label>
+                        <input
+                          type="number"
+                          id="argon2-memory"
+                          value="256"
+                          min="64"
+                          max="1024"
+                          step="16"
+                          inputmode="numeric"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="argon2-iterations">迭代次數 (t)</label>
+                        <input
+                          type="number"
+                          id="argon2-iterations"
+                          value="4"
+                          min="4"
+                          max="256"
+                          step="1"
+                          inputmode="numeric"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="argon2-parallelism">平行度 (p)</label>
+                        <input
+                          type="number"
+                          id="argon2-parallelism"
+                          value="4"
+                          min="1"
+                          max="256"
+                          step="1"
+                          inputmode="numeric"
+                        />
+                      </div>
+                    </div>
+                    <div class="button-group align-center benchmark-row">
+                      <button id="benchmarkBtn" type="button" class="secondary btn-sm">
+                        測試本機效能並產生建議參數
+                      </button>
+                      <span id="benchmarkStatus" role="status" aria-live="polite"></span>
+                    </div>
+                  </div>
+
+                  <!-- PBES2 參數 -->
+                  <div class="kdf-params-section" data-kdf="PBES2-HS512+A256KW" hidden>
+                    <div class="message-block hint-note">
+                      PBKDF2 迭代次數越高，越能抵禦暴力破解（建議 600,000 以上）。
+                    </div>
+                    <div class="param-grid">
+                      <div class="form-group">
+                        <label for="pbkdf2-iterations">迭代次數 (p2c)</label>
+                        <input
+                          type="number"
+                          id="pbkdf2-iterations"
+                          value="1000000"
+                          min="600000"
+                          max="2000000"
+                          step="100000"
+                          inputmode="numeric"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
             </div>
 
             <!-- 純文字模式區塊 -->
             <div id="text-mode-section">
-              <!-- 加解密切換 -->
-              <div id="modeSelector" class="option-group sub-selector-group">
-                <div class="option selected" data-mode="encrypt">🔒 加密</div>
-                <div class="option" data-mode="decrypt">🔓 解密</div>
-              </div>
-
-              <!-- 加密模式 -->
+              <!-- 文字加密 -->
               <div id="encrypt-section">
                 <div class="form-group">
                   <label for="mnemonic">明文 (Plain-Text)</label>
                   <textarea id="mnemonic" rows="4" placeholder="在此輸入您要加密的機密文字..."></textarea>
                 </div>
 
-                <!-- 目前設定顯示區塊 -->
-                <div class="current-config-display" id="currentConfigDisplay">
-                  目前設定：<span id="display-algo">AES-256-GCM</span> + <span id="display-kdf">Argon2id</span>
-                </div>
-
-                <!-- 演算法與金鑰管理設定 (放在 Details 中作為進階設定) -->
-                <details class="advanced-settings-details">
-                  <summary class="advanced-summary">⚙️ 進階演算法與 KDF 參數設定</summary>
-                  <div class="advanced-settings-content">
-                    <div class="form-group">
-                      <label>加密演算法</label>
-                      <div id="algoSelectionGroup" class="option-group grid-options">
-                        <div class="option selected" data-value="A256GCM" title="AES-256-GCM (JWE Standard)">
-                          AES-256-GCM
-                        </div>
-                        <div class="option" data-value="C20P" title="ChaCha20-Poly1305 (跨平台支援)">
-                          ChaCha20-Poly1305
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="form-group">
-                      <label>金鑰管理模式 (KDF)</label>
-                      <div id="kdfSelectionGroup" class="option-group grid-options">
-                        <div class="option selected" data-value="Argon2id" title="最高安全模式 (建議)">
-                          Argon2id (高安全)
-                        </div>
-                        <div class="option" data-value="PBES2-HS512+A256KW" title="最高相容模式 (符合 RFC 7518)">
-                          PBES2 (高相容)
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Argon2id 參數 -->
-                    <div class="kdf-params-section" data-kdf="Argon2id">
-                      <div class="message-block hint-note">ℹ️ Argon2 參數越安全，所需的計算時間就越長。</div>
-                      <div class="param-grid">
-                        <div class="form-group">
-                          <label for="argon2-memory">記憶體 (MB)</label>
-                          <input type="number" id="argon2-memory" value="512" min="256" step="16" />
-                        </div>
-                        <div class="form-group">
-                          <label for="argon2-iterations">迭代次數</label>
-                          <input type="number" id="argon2-iterations" value="4" min="4" step="1" />
-                        </div>
-                        <div class="form-group">
-                          <label for="argon2-parallelism">平行度</label>
-                          <input type="number" id="argon2-parallelism" value="4" min="4" step="1" />
-                        </div>
-                      </div>
-                      <div class="button-group align-center" style="margin-top: 1rem">
-                        <button id="benchmarkBtn" class="secondary btn-sm">⚡️ 測試本機效能並產生建議參數</button>
-                        <span id="benchmarkStatus"></span>
-                      </div>
-                    </div>
-
-                    <!-- PBES2 參數 -->
-                    <div class="kdf-params-section" data-kdf="PBES2-HS512+A256KW" hidden>
-                      <div class="message-block hint-note">ℹ️ PBKDF2 迭代次數越高，越能抵禦暴力破解。</div>
-                      <div class="param-grid">
-                        <div class="form-group">
-                          <label for="pbkdf2-iterations">迭代次數 (p2c)</label>
-                          <input
-                            type="number"
-                            id="pbkdf2-iterations"
-                            value="1000000"
-                            min="600000"
-                            max="2000000"
-                            step="100000"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </details>
-
                 <div class="form-group passphrase-group">
                   <label for="passphrase-encrypt">密碼短語 (Passphrase)</label>
                   <div class="password-wrapper">
-                    <input id="passphrase-encrypt" type="password" placeholder="請輸入高強度的密碼短語..." />
-                    <span class="toggle-password-icon" data-for="passphrase-encrypt" title="顯示/隱藏密碼"></span>
+                    <input
+                      id="passphrase-encrypt"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="請輸入高強度的密碼短語..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-encrypt"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
                   </div>
                   <div class="password-strength-container">
                     <div class="password-strength-meter">
@@ -216,44 +347,77 @@
                   </div>
                 </div>
 
+                <div class="form-group passphrase-group">
+                  <label for="passphrase-encrypt-confirm">確認密碼短語</label>
+                  <div class="password-wrapper">
+                    <input
+                      id="passphrase-encrypt-confirm"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="請再次輸入相同密碼短語以防打錯..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-encrypt-confirm"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
+                  </div>
+                  <div id="password-match-encrypt" class="password-match-hint" aria-live="polite"></div>
+                </div>
+
                 <div class="form-group check-btn-group">
                   <div class="checkbox-container">
                     <input type="checkbox" id="self-verify-checkbox" checked />
-                    <label for="self-verify-checkbox">加密後自動解密驗證 (強烈推薦)</label>
+                    <label for="self-verify-checkbox">加密後自動解密並比對驗證 (強烈推薦)</label>
                   </div>
-                  <button id="encryptBtn" class="primary-btn btn-lg">🔒 執行安全加密</button>
+                  <button id="encryptBtn" type="button" class="primary-btn btn-lg">執行安全加密</button>
                 </div>
               </div>
 
-              <!-- 解密模式 -->
+              <!-- 文字解密 -->
               <div id="decrypt-section" hidden>
                 <div class="form-group">
-                  <label for="ciphertext-input">JWE 密文</label>
+                  <div class="label-row">
+                    <label for="ciphertext-input">JWE 密文</label>
+                    <button id="pasteBtn" type="button" class="secondary btn-xs" hidden>貼上剪貼簿密文</button>
+                  </div>
                   <textarea
                     id="ciphertext-input"
-                    rows="6"
+                    rows="5"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocorrect="off"
                     placeholder="在此貼上 JWE 格式的密文字串 (例如 eyJhbGciOi...)"
                   ></textarea>
                 </div>
-                <details
-                  id="params-details"
-                  class="advanced-settings-details"
-                  style="margin-top: 1rem; margin-bottom: 0"
-                >
-                  <summary class="advanced-summary" id="parseBtn">🔍 檢視 JWE 密文標頭參數</summary>
+                <details id="params-details" class="advanced-settings-details">
+                  <summary class="advanced-summary" id="parseBtn">檢視 JWE 密文標頭參數</summary>
                   <div class="advanced-settings-content" id="params-display-area">
-                    <p style="color: var(--text-muted); margin: 0">展開時自動解析。請確保上方已填入 JWE 密文。</p>
+                    <p class="muted-text">展開時自動解析。請確保上方已填入 JWE 密文。</p>
                   </div>
                 </details>
-                <div class="form-group" style="margin-top: 1.5rem">
+                <div class="form-group">
                   <label for="passphrase-decrypt">密碼短語 (Passphrase)</label>
                   <div class="password-wrapper">
-                    <input id="passphrase-decrypt" type="password" placeholder="請輸入該密文對應的密碼短語..." />
-                    <span class="toggle-password-icon" data-for="passphrase-decrypt" title="顯示/隱藏密碼"></span>
+                    <input
+                      id="passphrase-decrypt"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="請輸入該密文對應的密碼短語..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-decrypt"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
                   </div>
                 </div>
-                <div class="form-group" style="margin-top: 1.5rem">
-                  <button id="decryptBtn" class="primary-btn btn-lg">🔓 執行解密</button>
+                <div class="form-group action-submit-group">
+                  <button id="decryptBtn" type="button" class="primary-btn btn-lg">執行解密</button>
                 </div>
               </div>
             </div>
@@ -261,25 +425,50 @@
             <!-- 檔案模式區塊 -->
             <div id="file-mode-section" hidden>
               <div class="message-block info-note">
-                ℹ️ 檔案加解密皆在<strong>瀏覽器本機</strong>完成，您的隱私資料絕對不會外流。<br />
-                ⚠️ 由於瀏覽器限制，<strong>單次加密檔案大小限制為 10 MB 以下</strong>。
+                檔案加解密全程於瀏覽器本機完成。單次加密上限 <strong>10 MB</strong>、解密上限
+                <strong>14 MB</strong>；多檔案將自動打包為 ZIP。
               </div>
 
               <!-- 檔案加密 -->
-              <div id="file-encrypt-section" class="form-group file-action-box" style="margin-top: 1.5rem">
-                <h3>🔒 檔案加密</h3>
+              <div id="file-encrypt-section" class="file-action-box">
                 <div class="file-input-wrapper">
-                  <span class="file-input-icon">📤</span>
-                  <span class="file-input-text">點擊此處選擇檔案，或將檔案拖曳至此</span>
+                  <span class="file-input-icon" aria-hidden="true">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </span>
+                  <span class="file-input-text">點擊選擇檔案，或將檔案拖曳至此（支援多選）</span>
                   <input type="file" id="file-encrypt-input" multiple />
                 </div>
                 <ul id="file-encrypt-list" class="file-info-list" hidden></ul>
 
-                <div class="form-group passphrase-group" style="margin-top: 1.5rem">
+                <div class="form-group passphrase-group">
                   <label for="passphrase-file-encrypt">密碼短語 (Passphrase)</label>
                   <div class="password-wrapper">
-                    <input id="passphrase-file-encrypt" type="password" placeholder="請輸入加密用的密碼短語..." />
-                    <span class="toggle-password-icon" data-for="passphrase-file-encrypt" title="顯示/隱藏密碼"></span>
+                    <input
+                      id="passphrase-file-encrypt"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="請輸入加密用的密碼短語..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-file-encrypt"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
                   </div>
                   <div class="password-strength-container">
                     <div class="password-strength-meter">
@@ -289,80 +478,111 @@
                   </div>
                 </div>
 
+                <div class="form-group passphrase-group">
+                  <label for="passphrase-file-encrypt-confirm">確認密碼短語</label>
+                  <div class="password-wrapper">
+                    <input
+                      id="passphrase-file-encrypt-confirm"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="請再次輸入相同密碼短語以防打錯..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-file-encrypt-confirm"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
+                  </div>
+                  <div id="password-match-file" class="password-match-hint" aria-live="polite"></div>
+                </div>
+
                 <div class="form-group check-btn-group">
                   <div class="checkbox-container">
                     <input type="checkbox" id="self-verify-file-checkbox" checked />
-                    <label for="self-verify-file-checkbox">加密後自動解密驗證 (推薦)</label>
+                    <label for="self-verify-file-checkbox">加密後自動解密並比對驗證 (推薦)</label>
                   </div>
-                  <button id="encryptFileBtn" class="primary-btn btn-lg">🔒 加密並下載檔案</button>
+                  <button id="encryptFileBtn" type="button" class="primary-btn btn-lg">加密並下載檔案</button>
                 </div>
               </div>
 
-              <div class="separator-dashed"></div>
-
               <!-- 檔案解密 -->
-              <div id="file-decrypt-section" class="form-group file-action-box">
-                <h3>🔓 檔案解密</h3>
+              <div id="file-decrypt-section" class="file-action-box" hidden>
                 <div class="file-input-wrapper">
-                  <span class="file-input-icon">📥</span>
-                  <span class="file-input-text">點擊選擇加密檔 (.jwe)，或將檔案拖曳至此</span>
+                  <span class="file-input-icon" aria-hidden="true">
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  </span>
+                  <span class="file-input-text">點擊選擇加密檔 (.jwe)，或將檔案拖曳至此（支援多選）</span>
                   <input type="file" id="file-decrypt-input" accept=".jwe" multiple />
                 </div>
                 <ul id="file-decrypt-list" class="file-info-list" hidden></ul>
 
-                <div class="form-group" style="margin-top: 1.5rem">
+                <div class="form-group">
                   <label for="passphrase-file-decrypt">密碼短語 (Passphrase)</label>
                   <div class="password-wrapper">
-                    <input id="passphrase-file-decrypt" type="password" placeholder="請輸入解密用的密碼短語..." />
-                    <span class="toggle-password-icon" data-for="passphrase-file-decrypt" title="顯示/隱藏密碼"></span>
+                    <input
+                      id="passphrase-file-decrypt"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="請輸入解密用的密碼短語..."
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-icon"
+                      data-for="passphrase-file-decrypt"
+                      aria-label="顯示密碼"
+                      aria-pressed="false"
+                    ></button>
                   </div>
                 </div>
-                <div class="form-group" style="margin-top: 1.5rem">
-                  <button id="decryptFileBtn" class="primary-btn btn-lg">🔓 解密並下載檔案</button>
+                <div class="form-group action-submit-group">
+                  <button id="decryptFileBtn" type="button" class="primary-btn btn-lg">解密並下載檔案</button>
                 </div>
               </div>
             </div>
 
             <!-- 底部的共用重設按鈕區 -->
             <div class="card-footer-actions">
-              <button id="pasteBtn" class="secondary" hidden>📋 貼上剪貼簿密文</button>
-              <button id="resetBtn" class="danger-btn">🔄 全部重設清空</button>
+              <button id="resetBtn" type="button" class="danger-btn">全部重設清空</button>
             </div>
           </div>
         </section>
 
-        <!-- 弱密碼安全性提示面板 -->
-        <div id="password-warning-panel" class="warning-panel" hidden>
-          <div class="warning-header">
-            <span class="warning-icon">⚠️</span>
-            <h4>安全性警告</h4>
-          </div>
-          <p id="password-warning-message"></p>
-          <div class="warning-actions">
-            <button id="btn-force-encrypt" class="danger-btn">我已了解風險，確認繼續</button>
-            <button id="btn-cancel-encrypt" class="secondary">返回修改密碼</button>
-          </div>
-        </div>
-
         <!-- 執行結果卡片 -->
         <section class="card results-card" id="results-area" hidden>
           <div class="card-header-bar results-header">
-            <h2>📊 執行結果</h2>
+            <h2>執行結果</h2>
           </div>
           <div class="card-content">
-            <div id="output" class="output-box info">...</div>
+            <div id="output" class="output-box info" role="status" aria-live="polite">...</div>
 
             <!-- 文字模式的結果 -->
             <div id="text-mode-results" hidden>
-              <div class="form-group" style="margin-top: 1.5rem">
-                <label for="base64ResultView">最終 JWE 密文字串</label>
-                <div class="textarea-result-container">
-                  <textarea id="base64ResultView" readonly rows="8" class="code-font"></textarea>
-                  <div class="result-actions-overlay">
-                    <button id="copyBtn" class="action-overlay-btn" title="複製密文">📚 複製密文</button>
-                    <button id="downloadBtn" class="action-overlay-btn" title="下載 .jwe 檔案">⬇️ 下載為 .jwe</button>
+              <div class="form-group result-group">
+                <div class="result-toolbar">
+                  <label for="base64ResultView">最終 JWE 密文字串</label>
+                  <div class="result-toolbar-actions">
+                    <button id="copyBtn" type="button" class="secondary btn-xs" title="複製密文">複製密文</button>
+                    <button id="downloadBtn" type="button" class="secondary btn-xs" title="下載 .jwe 檔案">
+                      下載 .jwe
+                    </button>
                   </div>
                 </div>
+                <textarea id="base64ResultView" readonly rows="7" class="code-font"></textarea>
               </div>
 
               <!-- QR Code 區塊 -->
@@ -371,35 +591,145 @@
                 <div class="qr-canvas-wrapper">
                   <canvas id="qrCanvas" width="240" height="240"></canvas>
                 </div>
-                <p class="qr-hint">（當密文較短時，可透過掃描 QR Code 快速分享傳輸）</p>
+                <p class="qr-hint">當密文較短時，可透過掃描 QR Code 快速分享傳輸</p>
               </div>
 
               <!-- JWE Header 區塊 -->
               <details class="header-json-details">
-                <summary>🔍 檢視 JWE Protected Header 結構</summary>
-                <div class="form-group" style="margin-top: 1rem">
+                <summary>檢視 JWE Protected Header 結構</summary>
+                <div class="form-group">
                   <textarea id="jsonView" readonly rows="8" class="code-font"></textarea>
                 </div>
               </details>
             </div>
 
             <!-- 解密文字結果的動作按鈕 -->
-            <div id="decryption-actions" class="button-group justify-center" style="margin-top: 1.5rem" hidden>
-              <button id="copyDecryptedBtn" class="primary-btn">📚 複製解密明文</button>
+            <div id="decryption-actions" class="button-group justify-center action-submit-group" hidden>
+              <button id="copyDecryptedBtn" type="button" class="primary-btn">複製解密明文</button>
             </div>
           </div>
         </section>
       </main>
 
       <footer class="app-footer">
-        <p>&copy; <span id="currentYear"></span> Zanta's Utilities &bull; AES-256-GCM 密碼工具</p>
+        <p>&copy; <span id="currentYear"></span> Zanta's Utilities &bull; JWE (RFC 7516) 純客戶端加密工具</p>
       </footer>
     </div>
 
+    <!-- 弱密碼安全性提示原生 Dialog -->
+    <dialog id="password-warning-panel" class="modal-dialog warning-modal" aria-labelledby="warning-dialog-title">
+      <div class="modal-header">
+        <h3 id="warning-dialog-title">安全性警告</h3>
+      </div>
+      <p id="password-warning-message" class="modal-body-text"></p>
+      <div class="warning-actions">
+        <button id="btn-cancel-encrypt" type="button" class="secondary">返回修改密碼</button>
+        <button id="btn-force-encrypt" type="button" class="danger-btn">我已了解風險，確認繼續</button>
+      </div>
+    </dialog>
+
+    <!-- 技術規格與關於本工具 Dialog -->
+    <dialog id="specs-dialog" class="modal-dialog specs-modal" aria-labelledby="specs-dialog-title">
+      <div class="modal-header">
+        <h3 id="specs-dialog-title">關於 Encipher &amp; 技術規格 (v4.2)</h3>
+        <button id="specsDialogClose" type="button" class="icon-btn" aria-label="關閉視窗">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="specs-dialog-body">
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>工具用途</h4>
+            <p>
+              純客戶端 (Client-side) 加解密工具，所有運算都在您的瀏覽器本機與 Web Worker 完成，資料絕不上傳，產生符合
+              <strong>JWE (JSON Web Encryption)</strong> 標準的密文。
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>版本相容性</h4>
+            <p>
+              採用 <strong>JWE Compact Serialization</strong> 格式（與 v3.0 之前版本不相容）。Protected Header 包含
+              <code>app: "encipher"</code> 與 <code>v: 4</code> 作為 AAD 來源驗證。
+            </p>
+          </div>
+        </div>
+
+        <h4>技術規格</h4>
+        <ul class="specs-list">
+          <li><strong>加密格式：</strong> JWE Compact Serialization (RFC 7516)。</li>
+          <li>
+            <strong>金鑰管理 (alg)：</strong>
+            <ul>
+              <li><code>dir</code> (Direct Encryption) + <code>Argon2id</code> KDF（最高安全，預設）。</li>
+              <li><code>PBES2-HS512+A256KW</code>（符合 RFC 7518 標準，最高相容）。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>對稱內容加密 (enc)：</strong> 支援 <code>A256GCM</code> (AES-256-GCM，預設) 與
+            <code>C20P</code> (ChaCha20-Poly1305)。
+          </li>
+          <li><strong>額外標頭 (AAD)：</strong> <code>app: "encipher"</code>、<code>v: 4</code>、<code>kdf</code>。</li>
+        </ul>
+
+        <details class="dev-details">
+          <summary>給開發者的話：實作相容的解密器</summary>
+          <div class="dev-details-content">
+            <p>
+              建議使用標準 JOSE / JWE 函式庫（如 Node.js 的 <code>jose</code> 或 Python <code>cryptography</code>）：
+            </p>
+            <ol>
+              <li>
+                解析 JWE Protected Header 取得 <code>alg</code> 與 <code>enc</code>（<code>A256GCM</code> 或
+                <code>C20P</code>）。
+              </li>
+              <li>
+                <strong>若為 <code>dir</code></strong
+                >：讀取
+                <code>kdf</code>
+                (<code>"Argon2id"</code>)、<code>salt</code>、<code>t</code>、<code>m</code>、<code>p</code>，以
+                Argon2id 衍生 32-byte 金鑰並以 Header Base64URL ASCII 作為 AAD 解密。
+              </li>
+              <li>
+                <strong>若為 <code>PBES2-HS512+A256KW</code></strong
+                >：依 RFC 7518 使用 PBKDF2-HMAC-SHA-512 解開 CEK 後進行 AEAD 解密。
+              </li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </dialog>
+
     <!-- 全域 Toast 通知 -->
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <!-- 回到頂端 -->
-    <button id="scroll-to-top" class="fab" title="回到頂端"></button>
+    <button id="scroll-to-top" type="button" class="fab" title="回到頂端" aria-label="回到頂端">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
   </body>
 </html>
