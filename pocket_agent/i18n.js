@@ -1,8 +1,8 @@
 window.PA_I18N = {
     en: {
-        "meta.title": "PocketAgent — Local AI Engineering Agent CLI with Zero API Key OAuth & Dual-Model Routing",
+        "meta.title": "PocketAgent — Local AI Engineering Agent CLI with 4-Track No-Key OAuth & Dual-Model Routing",
         "meta.desc":
-            "PocketAgent is a local-first Python AI agent CLI featuring ChatGPT Plus/Pro OAuth PKCE (no API key needed), 13+ model providers, Auto-Route dual-model routing, multi-agent orchestration, and zero-pollution governance.",
+            "PocketAgent is a local-first Python AI agent CLI featuring 4-track no-key OAuth (ChatGPT, Sign in with ChatGPT, GitHub Copilot, Gemini), 16 model providers, Auto-Route dual-model routing, Windows win-low-il & Docker sandboxes, headless pocket run CI mode, and 10 bundled MCP servers.",
         "nav.home_aria": "PocketAgent Home",
         "nav.aria": "Primary navigation",
         "nav.features": "Features",
@@ -19,48 +19,53 @@ window.PA_I18N = {
         "hero.pill": "Open-Source · Python 3.14+ · Windows / macOS / Linux · MIT License",
         "hero.title": 'Put an AI Agent<br />Right in Your <span class="text-gradient">Pocket Terminal</span>',
         "hero.sub":
-            "<strong>Direct ChatGPT Plus/Pro OAuth PKCE (no API key needed)</strong>, plus 13 cloud &amp; local providers. Built with <strong>Auto-Route dual-model routing</strong>, background subagents, 9 bundled MCP servers, and a default-deny sandbox—fast, accurate, and zero project pollution.",
+            "<strong>4-track no-key OAuth</strong> (ChatGPT Plus/Pro, Sign in with ChatGPT, GitHub Copilot, Gemini) plus 16 cloud &amp; local providers. Built with <strong>Auto-Route dual-model routing</strong>, background subagents, 10 bundled MCP servers, Windows <code>win-low-il</code> &amp; Docker sandboxes—fast, accurate, and zero project pollution.",
+        "hero.cmd_aria": "Quick install platform",
+        "hero.cmd_ps": "Windows (PS)",
+        "hero.cmd_cmd": "Enterprise CMD",
+        "hero.cmd_posix": "Linux / macOS",
+        "hero.cmd_uv": "uv (Git)",
         "hero.cta_install": "Choose Install Method (Windows / macOS / Linux)",
         "hero.cta_github": "View Source on GitHub",
         "hero.shot_alt":
             "PocketAgent interactive CLI showing workspace AGENTS.md, model switching, built-in tools, and MCP calls",
-        "hero.shot_badge": "Screenshot Slot #1 · assets/hero-cli-main.png",
+        "hero.shot_badge": "Live Preview",
         "hero.shot_title": "PocketAgent Interactive CLI in Action",
         "hero.shot_desc":
-            "Capture a full terminal screenshot after running <code>pocket</code>, showing an active conversation with tool/MCP calls and the live bottom toolbar (model, reasoning effort, token usage).",
-        "hero.shot_meta": "Recommended 16:9 ratio (e.g., 1600 × 900 px)",
+            "Run <code>pocket</code> for an interactive terminal session with tool/MCP calls and a live status bar showing the active model, reasoning effort, sandbox mode, and token usage.",
+        "hero.shot_meta": "16:9 Terminal Preview",
 
-        "hl.1_num": "13+",
-        "hl.1_label": "Built-in model providers (including OAuth & local Ollama)",
+        "hl.1_num": "16",
+        "hl.1_label": "Built-in model providers (4 no-key OAuth tracks + local Ollama)",
         "hl.2_num": "4 Modes",
         "hl.2_label": "Multi-agent execution (foreground / parallel / bg read-only / schedule)",
-        "hl.3_num": "9 Built-in",
-        "hl.3_label": "Bundled local MCP servers (with lazy on-demand mounting)",
+        "hl.3_num": "10 Built-in",
+        "hl.3_label": "Bundled local MCP servers (lazy mounting & --standalone DBs)",
         "hl.4_num": "0 Pollution",
         "hl.4_label": "Clean workspace; logs & scratch isolated in ~/.pocket-agent/",
 
         "feat.eyebrow": "Core Capabilities",
         "feat.title": "6 Key Advantages Built for Real-World & Solid Workflows",
         "feat.sub":
-            "Beyond coding assistance—authentication security, cost control, cross-host diagnostics, and native document export in one cohesive CLI.",
-        "feat.1_title": "No API Key Needed · 13 Model Tracks",
+            "Beyond coding assistance—authentication security, cost control, cross-host diagnostics, and CI automation in one cohesive CLI.",
+        "feat.1_title": "4-Track No-Key OAuth · 16 Model Tracks",
         "feat.1_desc":
-            "Native OpenAI OAuth PKCE (reusing your ChatGPT Plus/Pro subscription), plus Google Gemini OAuth, OpenRouter, Azure, Cerebras, Groq, Mistral, local Ollama (with native <code>&lt;think&gt;</code> parsing), and custom endpoints. Switch mid-session via <code>/model</code>.",
+            "Native no-key OAuth for ChatGPT Plus/Pro, Sign in with ChatGPT (<code>openai_siwc</code>), GitHub Copilot Device Flow, and Google Gemini—plus OpenCode, OpenRouter, Azure, Cerebras, Groq, SambaNova, Mistral, local Ollama (<code>&lt;think&gt;</code>), and custom endpoints. Switch with <code>/model</code> and optimize small windows via <code>/tune</code>.",
         "feat.2_title": "Auto-Route Dual-Model Routing",
         "feat.2_desc":
             "Separate <strong>Planner (read-only)</strong> and <strong>Executor (full tools)</strong> models and reasoning efforts under the same provider. Enforces atomic handoff guards, target-file action audits, and evidence-backed internal replans.",
-        "feat.3_title": "Multi-Agent & Zero-Token Routing",
+        "feat.3_title": "Multi-Agent, Macros & Session Control",
         "feat.3_desc":
-            "Invoke <code>/&lt;name&gt;</code> directly at zero main-agent token cost; run <code>/parallel</code> Map-Reduce workflows; dispatch <code>/bg</code> read-only research (preview with <code>/jobs show</code>, inject with <code>/jobs collect</code>); plus <code>/schedule</code> timers and <code>/goal</code> discipline.",
-        "feat.4_title": "Workflow Security & Zero Pollution",
+            "Invoke <code>/&lt;name&gt;</code> at zero main-agent token cost; run <code>/parallel</code> Map-Reduce, <code>/bg</code> read-only research (<code>/jobs show</code> / <code>collect</code>), <code>/schedule</code> timers, <code>/goal</code>, and built-in <code>/pr</code> <code>/ci</code> <code>/issue</code> macros. Full session control with <code>/rewind</code>, <code>/fork</code>, zero-JS CSP <code>/share</code>, and <code>--resume</code> / <code>-c</code>.",
+        "feat.4_title": "Enterprise Sandbox & Zero Pollution",
         "feat.4_desc":
-            "Default-deny confirmation gate <code>[y | a | A | c | N]</code> for writes and shell commands; credentials protected in OS Keyring or JWE vault (no plaintext fallback); HMAC-SHA256 signed sessions; <code>/undo</code> diff restore &amp; Docker sandbox.",
-        "feat.5_title": "Bundled MCP Ecosystem & Native Docs",
+            "Non-admin Windows kernel read-only sandbox (<code>USE_SANDBOX=win-low-il</code>) and Docker isolation. Tiered <code>edit_policy</code> (<code>auto</code> / <code>ask</code> / <code>strict</code>) with <code>untrusted_epoch</code> taint guard, default-deny shell gate <code>[y | a | A | c | N]</code>, OS Keyring / JWE vault (no plaintext fallback), HMAC-SHA256 sessions, and <code>/undo</code>.",
+        "feat.5_title": "10 Bundled MCPs, Native Docs & Search",
         "feat.5_desc":
-            "Full Stdio, SSE, and Streamable HTTP support (with MCP OAuth 2.1 and <code>true / lazy / false</code> loading) across 9 bundled MCP servers. Includes native Word / PDF / PPTX generation, image creation, and SQLite FTS5 <code>/cs</code> code search.",
-        "feat.6_title": "Open SKILL.md & Lifecycle Hooks",
+            "Stdio, SSE, and Streamable HTTP (OAuth 2.1, <code>true / lazy / false</code>) across 10 bundled servers including MongoDB and <code>--standalone</code> DB mode. Includes native Word / PDF / PPTX generation, image creation, SQLite FTS5 <code>/cs</code> search, and a multi-language PageRank Repo Map.",
+        "feat.6_title": "Headless CI/CD (pocket run), Skills & Hooks",
         "feat.6_desc":
-            "Follows the open <code>SKILL.md</code> standard compatible with major AI coding agents, featuring <code>/learn</code> skill extraction, hierarchical <code>AGENTS.md</code> workspace rules, and <code>before_send</code> / <code>after_response</code> / <code>before_tool</code> / <code>after_tool</code> hooks.",
+            "Automate pipelines with <code>pocket run</code> via <code>stdin</code> piping, <code>--json</code> reports, zero-dependency <code>--json-schema</code> validation (auto-retry), and exit codes <code>0 / 1 / 2</code>. Open <code>SKILL.md</code> standard with <code>/learn</code>, hierarchical <code>AGENTS.md</code>, and lifecycle hooks.",
 
         "arch.eyebrow": "Architecture",
         "arch.title": "Transparent Dual-Model Routing & Layered Governance",
@@ -85,20 +90,19 @@ window.PA_I18N = {
         "svg.handoff": "Clean Handoff",
         "svg.replan": "Evidence-backed Re-plan (bounded)",
         "svg.cli_title": "CLI Frontend (Rich · prompt_toolkit · Slash Commands)",
-        "svg.cli_sub": "/model · /reasoning · /bg · /jobs · /schedule · /goal · /undo · Zero-Token /<name> routing",
+        "svg.cli_sub": "/model · /tune · /bg · /schedule · /rewind · /share · /pr · Zero-Token /<name>",
         "svg.core_title": "Agent Core & Pipeline (Auto-Route · Context Budget · History Compactor)",
         "svg.core_sub": "Unified ToolRegistry · Tool output spillover to disk · Subagents / Skills / Hooks lifecycle",
         "svg.eng_title": "LLM Engine Adapters (EngineFactory)",
-        "svg.eng_l1": "ChatGPT OAuth PKCE · Gemini · OpenRouter · Azure",
-        "svg.eng_l2": "Cerebras · Groq · SambaNova · Mistral · Ollama (<think>)",
-        "svg.sec_title": "Tools, MCP & Security Governance (Default-Deny)",
-        "svg.sec_l1": "Built-in FS / Shell / FTS5 / Doc / Image + 9 Bundled MCP Servers",
-        "svg.sec_l2": "OS Keyring / JWE Vault · HMAC-SHA256 Sessions · ~/.pocket-agent/ Sandbox",
+        "svg.eng_l1": "ChatGPT / SIWC / Copilot / Gemini OAuth · OpenCode · OpenRouter",
+        "svg.eng_l2": "Azure · Cerebras · Groq · SambaNova · Mistral · Ollama (<think>)",
+        "svg.sec_title": "Tools, MCP & Enterprise Governance (win-low-il · Default-Deny)",
+        "svg.sec_l1": "Built-in FS / Shell / FTS5 / Repo Map / Doc + 10 Bundled MCP Servers",
+        "svg.sec_l2": "OS Keyring / JWE · edit_policy & Taint Guard · ~/.pocket-agent/",
 
         "show.eyebrow": "Visual Tour",
         "show.title": "Interactive Feature Preview",
-        "show.sub":
-            "Select a tab to switch scenes; once screenshots are placed in <code>assets/</code>, they render automatically with click-to-zoom lightbox support.",
+        "show.sub": "Select a tab to explore real CLI workflows; click any screenshot to zoom.",
         "show.tabs_aria": "Feature preview tabs",
         "show.tab_setup": "1. Setup & Providers",
         "show.tab_autoroute": "2. Auto-Route Setup",
@@ -107,55 +111,65 @@ window.PA_I18N = {
         "show.tab_security": "5. Confirm Gate",
         "show.zoom_hint": "Click image to zoom",
 
-        "show.p1_alt": "pocket setup wizard showing the 13 built-in model providers",
-        "show.p1_badge": "Screenshot Slot #2 · assets/feature-setup-providers.png",
-        "show.p1_title": "First-Time Setup Wizard (pocket setup) & 13 Providers",
+        "show.p1_alt": "pocket setup wizard showing the 16 built-in model providers",
+        "show.p1_badge": "Setup Wizard",
+        "show.p1_title": "First-Time Setup Wizard (pocket setup) & 16 Providers",
         "show.p1_desc":
-            "Capture the terminal screen inside <code>pocket setup</code> displaying the service provider selection menu.",
-        "show.p1_meta": "Maps to existing docs/assets/01-setup-2.png",
+            "Interactive <code>pocket setup</code> menu to choose your language, OAuth or API key provider, and default model.",
+        "show.p1_meta": "16 built-in tracks",
 
         "show.p2_alt": "Auto-Route dual-model (Planner and Executor) and reasoning effort configuration screen",
-        "show.p2_badge": "Screenshot Slot #3 · assets/feature-auto-route.png",
+        "show.p2_badge": "Auto-Route",
         "show.p2_title": "Auto-Route Dual-Model &amp; Reasoning Effort Setup",
         "show.p2_desc":
-            "Capture the Planner / Executor model and reasoning_effort configuration menu or live toolbar route badge.",
-        "show.p2_meta": "Maps to existing docs/assets/01-setup-auto_route-2.png",
+            "Configure separate Planner and Executor models and independent reasoning_effort levels under the same provider.",
+        "show.p2_meta": "Planner → Executor",
 
         "show.p3_alt": "Non-blocking /bg read-only background subagent with two-line live status bar",
-        "show.p3_badge": "Screenshot Slot #4 · assets/feature-bg-subagents.png",
+        "show.p3_badge": "Background Jobs",
         "show.p3_title": "/bg Background Read-Only Subagent &amp; Live Status Bar",
         "show.p3_desc":
-            "Capture launching a <code>/bg</code> task with the two-line live status bar and <code>/jobs</code> preview/collect flow.",
-        "show.p3_meta": "Maps to existing docs/assets/02-main-3.png",
+            "Dispatch a non-blocking <code>/bg</code> task with a two-line live status bar and <code>/jobs</code> preview/collect flow.",
+        "show.p3_meta": "Non-blocking read-only",
 
         "show.p4_alt": "Slash commands and SKILL.md auto-completion menu",
-        "show.p4_badge": "Screenshot Slot #5 · assets/feature-slash-skills.png",
+        "show.p4_badge": "Auto-Complete",
         "show.p4_title": "Slash Commands &amp; Skill Auto-Completion",
         "show.p4_desc":
-            "Capture typing <code>/</code> in the prompt to expand slash commands, subagent shortcuts, and skill completions.",
-        "show.p4_meta": "Maps to existing docs/assets/02-main-2.png",
+            "Type <code>/</code> in the prompt to expand slash commands, built-in macros, subagent shortcuts, and skills.",
+        "show.p4_meta": "SKILL.md compatible",
 
         "show.p5_alt": "Default-deny interactive confirmation gate before shell commands or file writes",
-        "show.p5_badge": "Screenshot Slot #6 · assets/feature-security-confirm.png",
-        "show.p5_title": "Default-Deny Confirmation Gate ([y | a | A | c | N])",
+        "show.p5_badge": "Security Gate",
+        "show.p5_title": "Tiered edit_policy &amp; Shell Confirmation Gate",
         "show.p5_desc":
-            "Capture the interactive permission prompt or diff preview triggered before executing shell commands, file writes, or sensitive MCP tools.",
-        "show.p5_meta": "Recommended 16:9 ratio (e.g., 1600 × 900 px)",
+            "Interactive permission prompts and diff previews triggered before shell commands, risky file writes, or sensitive MCP tools.",
+        "show.p5_meta": "win-low-il · Default-Deny",
 
         "show.th_1": "1. Provider Setup Wizard",
+        "show.th_1_sub": "16 providers & locale wizard",
         "show.th_2": "2. Auto-Route Setup",
+        "show.th_2_sub": "Planner → Executor & reasoning",
         "show.th_3": "3. Background /bg",
+        "show.th_3_sub": "Read-only jobs & live status bar",
         "show.th_4": "4. Slash Auto-Complete",
+        "show.th_4_sub": "Commands, macros & SKILL.md",
         "show.th_5": "5. Confirm Gate",
+        "show.th_5_sub": "Tiered edit_policy & shell gate",
 
         "eco.eyebrow": "Ecosystem",
-        "eco.title": "13 Model Providers × 9 Bundled MCP Servers",
+        "eco.title": "16 Model Providers × 10 Bundled MCP Servers",
         "eco.sub":
             "From frontier cloud reasoning to air-gapped local inference, from database inspection to remote host diagnostics—all in one CLI.",
         "eco.p_chatgpt": "ChatGPT Plus / Pro <small>OAuth · No Key</small>",
+        "eco.p_siwc": "Sign in with ChatGPT <small>OAuth · No Key</small>",
+        "eco.p_copilot": "GitHub Copilot <small>OAuth Device · No Key</small>",
         "eco.p_gemini": "Google Gemini <small>OAuth / Key</small>",
+        "eco.p_opencode": "OpenCode <small>Console / Go</small>",
         "eco.p_ollama": "Ollama <small>Local Offline</small>",
         "eco.p_compat": "OpenAI-Compatible <small>vLLM / LM Studio</small>",
+        "eco.footnote":
+            "💡 All four database MCP servers (<code>sqlite</code>, <code>mysql</code>, <code>mssql</code>, <code>mongodb</code>) support <code>--standalone</code> mode for external MCP clients (such as Claude Desktop or Antigravity) and optional <code>output_format</code> (<code>text</code> / <code>jsonl</code> / <code>json</code>).",
 
         "mcp.browser_tag": "CDP Automation",
         "mcp.browser_desc":
@@ -172,6 +186,9 @@ window.PA_I18N = {
         "mcp.mssql_tag": "SQL Server",
         "mcp.mssql_desc":
             "Microsoft SQL Server DMV diagnostics, missing index inspection, backup/AG status checks, and read-only querying.",
+        "mcp.mongodb_tag": "MongoDB",
+        "mcp.mongodb_desc":
+            "Read-only MongoDB find/aggregate queries, explain plans, index usage, and replica/sharding health checks.",
         "mcp.memory_tag": "Cross-Session Memory",
         "mcp.memory_desc":
             "Workspace-isolated local JSON long-term memory search and fact storage with zero fixed system-prompt overhead.",
@@ -232,10 +249,15 @@ window.PA_I18N = {
             "Pick any install method above so <code>pocket</code> (or <code>pocket.bat</code> in the portable folder) is ready.",
         "step.2_title": "Run pocket setup",
         "step.2_desc":
-            "The interactive wizard configures your language, ChatGPT OAuth / Gemini / API keys, and default model or Auto-Route.",
+            "The interactive wizard configures your language, 4-track OAuth (ChatGPT / Copilot / Gemini) or API keys, and default model or Auto-Route.",
         "step.3_title": "Launch pocket",
         "step.3_desc":
             "Start chatting right away with <code>@filename</code> references, <code>Alt+V</code> screenshot paste, <code>/bg</code> research, and MCP tools.",
+
+        "headless.title": "Non-Interactive Headless Mode for CI/CD (pocket run)",
+        "headless.badge": "Exit Codes 0 / 1 / 2",
+        "headless.desc":
+            "Pipe diffs or logs straight into single-turn automation with <code>--json</code> reports, zero-dependency <code>--json-schema</code> validation (auto-retry on mismatch), and explicit exit codes (<code>0</code> ok, <code>1</code> error, <code>2</code> confirmation gate).",
 
         "footer.copy":
             "<strong>PocketAgent</strong> · Released under the MIT License · Use in authorized environments and review every confirmation prompt",
@@ -247,9 +269,9 @@ window.PA_I18N = {
         "ui.toast_copy_fail": "Copy failed; please select manually",
     },
     "zh-TW": {
-        "meta.title": "PocketAgent — 免 API Key、雙模型路由與安全治理的本機 AI 代理 CLI",
+        "meta.title": "PocketAgent — 4 軌免 API Key、雙模型路由與企業沙盒的本機 AI 代理 CLI",
         "meta.desc":
-            "PocketAgent 是為開發者與企業環境打造的本機 Python AI 代理 CLI：支援 ChatGPT OAuth PKCE 免 API Key 直連、13 種模型供應商、Auto-Route 雙模型路由、多代理協作與零污染沙盒。",
+            "PocketAgent 是為開發者與企業環境打造的本機 Python AI 代理 CLI：支援 4 軌免 API Key OAuth（ChatGPT、Sign in with ChatGPT、GitHub Copilot、Gemini）、16 種模型供應商、Auto-Route 雙模型路由、Windows win-low-il／Docker 沙盒、pocket run 無頭模式與 10 款隨附 MCP 伺服器。",
         "nav.home_aria": "PocketAgent 首頁",
         "nav.aria": "主導覽列",
         "nav.features": "核心特色",
@@ -266,46 +288,51 @@ window.PA_I18N = {
         "hero.pill": "Open-Source · Python 3.14+ · Windows / macOS / Linux · MIT License",
         "hero.title": '把 AI 工程代理<br />裝進你的 <span class="text-gradient">口袋終端機</span>',
         "hero.sub":
-            "<strong>免 API Key 直連 ChatGPT Plus / Pro（OAuth PKCE）</strong>，同時整合 13 種雲端與本機模型。內建 <strong>Auto-Route 雙模型路由</strong>、多代理背景協作、9 款隨附 MCP 伺服器與 Default-Deny 安全沙盒，讓開發與維運快、準、零污染。",
+            "<strong>4 軌免 API Key OAuth 直連</strong>（ChatGPT Plus / Pro、Sign in with ChatGPT、GitHub Copilot、Gemini），整合 16 種雲端與本機模型。內建 <strong>Auto-Route 雙模型路由</strong>、背景子代理、10 款隨附 MCP 伺服器與 Windows <code>win-low-il</code>／Docker 沙盒，快、準、零污染。",
+        "hero.cmd_aria": "快速安裝平台切換",
+        "hero.cmd_ps": "Windows（PS）",
+        "hero.cmd_cmd": "企業 CMD",
+        "hero.cmd_posix": "Linux / macOS",
+        "hero.cmd_uv": "uv（Git）",
         "hero.cta_install": "選擇安裝方式（Windows / macOS / Linux）",
         "hero.cta_github": "檢視 GitHub 原始碼",
         "hero.shot_alt": "PocketAgent 互動式終端機主畫面：載入工作區 AGENTS.md、切換模型、呼叫內建工具與 MCP 工具",
-        "hero.shot_badge": "預留截圖位 #1 · assets/hero-cli-main.png",
+        "hero.shot_badge": "實戰預覽",
         "hero.shot_title": "PocketAgent 互動式 CLI 實戰主畫面",
         "hero.shot_desc":
-            "請擷取執行 <code>pocket</code> 後，正在對話並呼叫工具／MCP、且清楚顯示底部即時狀態列（模型、推理強度、Token 用量）的完整終端機畫面。",
-        "hero.shot_meta": "建議比例 16:9（如 1600 × 900 px）",
+            "執行 <code>pocket</code> 進入互動式對話面板，即時檢視工具／MCP 呼叫與底部狀態列（模型、推理強度、沙盒模式與 Token 用量）。",
+        "hero.shot_meta": "16:9 終端機畫面預覽",
 
-        "hl.1_num": "13+",
-        "hl.1_label": "內建模型供應商（含 OAuth 免 Key 與本機 Ollama）",
+        "hl.1_num": "16",
+        "hl.1_label": "內建模型供應商（含 4 軌免 Key OAuth 與本機 Ollama）",
         "hl.2_num": "4 種",
         "hl.2_label": "多代理協作模式（前景／平行／背景唯讀／排程）",
-        "hl.3_num": "9 款",
-        "hl.3_label": "隨附本機 MCP 伺服器（支援 lazy 按需熱掛載）",
+        "hl.3_num": "10 款",
+        "hl.3_label": "隨附本機 MCP 伺服器（支援 lazy 熱掛載與 --standalone 獨立模式）",
         "hl.4_num": "0 污染",
         "hl.4_label": "工作區保持乾淨，日誌與暫存隔離於 ~/.pocket-agent/",
 
         "feat.eyebrow": "Core Capabilities",
         "feat.title": "為實戰與企業環境設計的 6 大核心優勢",
-        "feat.sub": "不只會寫程式，更把認證安全、成本控制、跨系統診斷與文件產出一次整合到位。",
-        "feat.1_title": "免 API Key，13 軌模型自由切換",
+        "feat.sub": "不只會寫程式，更把認證安全、成本控制、跨系統診斷與 CI 自動化一次整合到位。",
+        "feat.1_title": "4 軌免 API Key OAuth，16 軌模型自由切換",
         "feat.1_desc":
-            "原生整合 OpenAI OAuth PKCE（直接使用 ChatGPT Plus / Pro 訂閱配額），亦支援 Google Gemini OAuth、OpenRouter、Azure、Cerebras、Groq、Mistral、本機 Ollama（含 <code>&lt;think&gt;</code> 解析）與自訂端點；對話中輸入 <code>/model</code> 秒級切換。",
+            "原生支援 ChatGPT Plus / Pro、Sign in with ChatGPT（<code>openai_siwc</code>）、GitHub Copilot Device Flow 與 Google Gemini 免 Key OAuth，另整合 OpenCode、OpenRouter、Azure、Cerebras、Groq、SambaNova、Mistral、本機 Ollama（含 <code>&lt;think&gt;</code> 解析）與自訂端點；搭配 <code>/model</code> 秒切與 <code>/tune</code> 小視窗最佳化。",
         "feat.2_title": "Auto-Route 雙模型自動路由",
         "feat.2_desc":
             "在同一供應商下分離 <strong>Planner（唯讀規劃）</strong> 與 <strong>Executor（全工具實作）</strong> 模型與獨立推理強度。內建同輪互斥交棒守衛、落地檔案稽核，遇阻時帶真實證據自動內部 Re-plan。",
-        "feat.3_title": "多代理協作與 Zero-Token 路由",
+        "feat.3_title": "多代理、指令巨集與進階會話控制",
         "feat.3_desc":
-            "輸入 <code>/&lt;name&gt;</code> 零主代理 Token 直派子代理；<code>/parallel</code> 平行 Map-Reduce 彙整；<code>/bg</code> 非阻塞背景唯讀研究搭配「先 <code>/jobs show</code> 預覽、再 <code>/jobs collect</code> 注入」；支援 <code>/schedule</code> 排程與 <code>/goal</code> 長期任務紀律。",
-        "feat.4_title": "安全治理與零污染沙盒",
+            "輸入 <code>/&lt;name&gt;</code> 零主代理 Token 直派子代理；支援 <code>/parallel</code>、<code>/bg</code>（<code>/jobs show</code>／<code>collect</code>）、<code>/schedule</code>、<code>/goal</code> 與內建 <code>/pr</code>、<code>/ci</code>、<code>/issue</code> 巨集，並提供 <code>/rewind</code>、<code>/fork</code>、零 JS CSP <code>/share</code> 與 <code>--resume</code>／<code>-c</code>。",
+        "feat.4_title": "企業沙盒與零污染治理",
         "feat.4_desc":
-            "寫檔與 Shell 強制 Default-Deny 確認閘道 <code>[y | a | A | c | N]</code>；憑證存於 OS Keyring 或主密碼 JWE 加密庫（嚴禁明碼降級）；會話採 HMAC-SHA256 簽章；支援 <code>/undo</code> Diff 還原與 Docker 沙盒。",
-        "feat.5_title": "MCP 生態與原生文件、檢索力",
+            "支援免管理員 Windows 核心唯讀沙盒（<code>USE_SANDBOX=win-low-il</code>）與 Docker 隔離。採分層 <code>edit_policy</code>（<code>auto</code>／<code>ask</code>／<code>strict</code>）與 <code>untrusted_epoch</code> 污染防護、Shell Default-Deny 確認閘道 <code>[y | a | A | c | N]</code>、OS Keyring／JWE 加密庫（嚴禁明碼降級）、HMAC-SHA256 會話與 <code>/undo</code>。",
+        "feat.5_title": "10 款隨附 MCP、原生文件與檢索力",
         "feat.5_desc":
-            "支援 Stdio、SSE 與 Streamable HTTP（含 MCP OAuth 2.1 與 <code>true / lazy / false</code> 三態熱掛載），隨附 9 款維運與開發 MCP。內建 Word / PDF / PPTX 產出、生圖與本機 SQLite FTS5 <code>/cs</code> 程式碼檢索。",
-        "feat.6_title": "開放 SKILL.md 技能與生命週期 Hooks",
+            "支援 Stdio、SSE 與 Streamable HTTP（含 MCP OAuth 2.1 與 <code>true / lazy / false</code> 三態熱掛載），隨附 10 款維運與開發 MCP（含 MongoDB 與 <code>--standalone</code> DB 獨立模式）。內建 Word / PDF / PPTX 產出、生圖、SQLite FTS5 <code>/cs</code> 檢索與多語言 PageRank Repo Map。",
+        "feat.6_title": "無頭 CI/CD（pocket run）、技能與 Hooks",
         "feat.6_desc":
-            "相容主流代理工具的 <code>SKILL.md</code> 標準，支援 <code>/learn</code> 從對話自動萃取技能、階層式 <code>AGENTS.md</code> 專案規範載入，以及 <code>before_send</code>、<code>after_response</code>、<code>before_tool</code>、<code>after_tool</code> Hooks。",
+            "支援 <code>pocket run</code> 搭配 <code>stdin</code> 管線、<code>--json</code> 報告、零依賴 <code>--json-schema</code> 驗證（自動重試）與結束碼 <code>0 / 1 / 2</code>。相容開放 <code>SKILL.md</code> 標準與 <code>/learn</code> 技能萃取、階層式 <code>AGENTS.md</code> 與生命週期 Hooks。",
 
         "arch.eyebrow": "Architecture",
         "arch.title": "透明可控的雙模型路由與安全分層架構",
@@ -329,19 +356,19 @@ window.PA_I18N = {
         "svg.handoff": "潔淨交棒",
         "svg.replan": "遇阻證據 Re-plan（上限可控）",
         "svg.cli_title": "CLI 前端互動層（Rich · prompt_toolkit · Slash Commands）",
-        "svg.cli_sub": "/model · /reasoning · /bg · /jobs · /schedule · /goal · /undo · Zero-Token /<name> 路由",
+        "svg.cli_sub": "/model · /tune · /bg · /schedule · /rewind · /share · /pr · Zero-Token /<name>",
         "svg.core_title": "核心代理與管線（Agent Core · Auto-Route · Context Budget · History Compactor）",
         "svg.core_sub": "工具統一派發（ToolRegistry）· 巨量輸出落盤虛擬化（Spillover）· 子代理／技能／Hooks 生命週期",
         "svg.eng_title": "LLM 引擎轉接層（EngineFactory）",
-        "svg.eng_l1": "ChatGPT OAuth PKCE · Gemini · OpenRouter · Azure",
-        "svg.eng_l2": "Cerebras · Groq · SambaNova · Mistral · Ollama (<think>)",
-        "svg.sec_title": "工具、MCP 與安全治理層（Default-Deny）",
-        "svg.sec_l1": "內建 FS / Shell / FTS5 / Doc / Image ＋ 9 款隨附 MCP 伺服器",
-        "svg.sec_l2": "OS Keyring / JWE 加密庫 · HMAC-SHA256 會話 · ~/.pocket-agent/ 沙盒",
+        "svg.eng_l1": "ChatGPT / SIWC / Copilot / Gemini OAuth · OpenCode · OpenRouter",
+        "svg.eng_l2": "Azure · Cerebras · Groq · SambaNova · Mistral · Ollama (<think>)",
+        "svg.sec_title": "工具、MCP 與企業治理層（win-low-il · Default-Deny）",
+        "svg.sec_l1": "內建 FS / Shell / FTS5 / Repo Map / Doc ＋ 10 款隨附 MCP 伺服器",
+        "svg.sec_l2": "OS Keyring / JWE 加密庫 · edit_policy 與污染防護 · ~/.pocket-agent/",
 
         "show.eyebrow": "Visual Tour",
         "show.title": "真實操作畫面預覽",
-        "show.sub": "點選頁籤切換不同場景；截圖放入 <code>assets/</code> 後將自動呈現並支援點擊放大檢視。",
+        "show.sub": "點選頁籤切換實戰操作場景，點擊任一截圖即可放大檢視細節。",
         "show.tabs_aria": "功能畫面頁籤",
         "show.tab_setup": "1. 設定精靈與供應商",
         "show.tab_autoroute": "2. Auto-Route 設定",
@@ -350,50 +377,60 @@ window.PA_I18N = {
         "show.tab_security": "5. 安全確認閘道",
         "show.zoom_hint": "點擊圖片可放大檢視",
 
-        "show.p1_alt": "pocket setup 互動式精靈與 13 種內建模型供應商選擇畫面",
-        "show.p1_badge": "預留截圖位 #2 · assets/feature-setup-providers.png",
-        "show.p1_title": "首次設定精靈（pocket setup）與 13 種模型供應商",
-        "show.p1_desc": "請擷取執行 <code>pocket setup</code> 進入「選擇服務供應商」選單的終端機畫面。",
-        "show.p1_meta": "可對應專案既有 docs/assets/01-setup-2.png",
+        "show.p1_alt": "pocket setup 互動式精靈與 16 種內建模型供應商選擇畫面",
+        "show.p1_badge": "設定精靈",
+        "show.p1_title": "首次設定精靈（pocket setup）與 16 種模型供應商",
+        "show.p1_desc": "透過互動式 <code>pocket setup</code> 選單完成語系、OAuth 或 API Key 供應商與預設模型設定。",
+        "show.p1_meta": "16 種內建供應商",
 
         "show.p2_alt": "Auto-Route 雙模型（Planner 與 Executor）及推理強度設定畫面",
-        "show.p2_badge": "預留截圖位 #3 · assets/feature-auto-route.png",
+        "show.p2_badge": "Auto-Route",
         "show.p2_title": "Auto-Route 雙模型與推理強度設定",
-        "show.p2_desc": "請擷取配置 Planner / Executor 模型與 reasoning_effort 選單或執行時路線徽章畫面。",
-        "show.p2_meta": "可對應專案既有 docs/assets/01-setup-auto_route-2.png",
+        "show.p2_desc": "於同一供應商下配置 Planner 與 Executor 模型及各自的 reasoning_effort 推理強度。",
+        "show.p2_meta": "Planner → Executor",
 
         "show.p3_alt": "/bg 背景唯讀子代理執行與雙行即時狀態列畫面",
-        "show.p3_badge": "預留截圖位 #4 · assets/feature-bg-subagents.png",
+        "show.p3_badge": "背景子代理",
         "show.p3_title": "/bg 背景唯讀子代理與雙行即時狀態列",
         "show.p3_desc":
-            "請擷取使用 <code>/bg</code> 派發背景任務、底部展開第二行狀態列及 <code>/jobs</code> 預覽／取回的畫面。",
-        "show.p3_meta": "可對應專案既有 docs/assets/02-main-3.png",
+            "透過 <code>/bg</code> 派發非阻塞背景研究任務，搭配底部雙行即時狀態列與 <code>/jobs</code> 預覽／取回流程。",
+        "show.p3_meta": "非阻塞唯讀隔離",
 
         "show.p4_alt": "斜線指令與 SKILL.md 技能自動補全選單畫面",
-        "show.p4_badge": "預留截圖位 #5 · assets/feature-slash-skills.png",
+        "show.p4_badge": "自動補全",
         "show.p4_title": "斜線指令與 Skill 自動補全",
-        "show.p4_desc": "請擷取在輸入框鍵入 <code>/</code> 時展開指令、子代理捷徑與技能提示選單的畫面。",
-        "show.p4_meta": "可對應專案既有 docs/assets/02-main-2.png",
+        "show.p4_desc": "在輸入框鍵入 <code>/</code> 即可展開斜線指令、內建巨集、子代理捷徑與技能自動補全選單。",
+        "show.p4_meta": "相容 SKILL.md",
 
         "show.p5_alt": "寫檔與 Shell 指令執行前的 Default-Deny 互動式確認閘道畫面",
-        "show.p5_badge": "預留截圖位 #6 · assets/feature-security-confirm.png",
-        "show.p5_title": "Default-Deny 安全確認閘道（[y | a | A | c | N]）",
-        "show.p5_desc": "請擷取 AI 呼叫 Shell 指令或寫檔／敏感 MCP 時跳出權限確認與 Diff 預覽的畫面。",
-        "show.p5_meta": "建議比例 16:9（如 1600 × 900 px）",
+        "show.p5_badge": "安全閘道",
+        "show.p5_title": "分層 edit_policy 與 Shell 安全確認閘道",
+        "show.p5_desc": "執行 Shell 指令、高風險寫檔或敏感 MCP 工具前，跳出權限確認與 Diff 預覽。",
+        "show.p5_meta": "win-low-il · Default-Deny",
 
         "show.th_1": "1. 供應商設定精靈",
+        "show.th_1_sub": "16 種供應商與語系精靈",
         "show.th_2": "2. Auto-Route 設定",
+        "show.th_2_sub": "Planner → Executor 配置",
         "show.th_3": "3. 背景子代理 /bg",
+        "show.th_3_sub": "唯讀任務與即時狀態列",
         "show.th_4": "4. 斜線指令自動補全",
+        "show.th_4_sub": "指令、巨集與 SKILL.md",
         "show.th_5": "5. 安全確認閘道",
+        "show.th_5_sub": "分層 edit_policy 與 Shell 閘道",
 
         "eco.eyebrow": "Ecosystem",
-        "eco.title": "13 種模型供應商 × 9 款隨附 MCP 伺服器",
+        "eco.title": "16 種模型供應商 × 10 款隨附 MCP 伺服器",
         "eco.sub": "從雲端旗艦推理到內網離線部署，從資料庫巡檢到遠端主機診斷，一套 CLI 全包。",
         "eco.p_chatgpt": "ChatGPT Plus / Pro <small>OAuth 免 Key</small>",
+        "eco.p_siwc": "Sign in with ChatGPT <small>OAuth 免 Key</small>",
+        "eco.p_copilot": "GitHub Copilot <small>OAuth Device 免 Key</small>",
         "eco.p_gemini": "Google Gemini <small>OAuth / Key</small>",
+        "eco.p_opencode": "OpenCode <small>Console / Go</small>",
         "eco.p_ollama": "Ollama <small>本機離線</small>",
         "eco.p_compat": "OpenAI-Compatible <small>vLLM / LM Studio</small>",
+        "eco.footnote":
+            "💡 四款資料庫 MCP 伺服器（<code>sqlite</code>、<code>mysql</code>、<code>mssql</code>、<code>mongodb</code>）皆支援 <code>--standalone</code> 模式供外部 MCP 客戶端（如 Claude Desktop、Antigravity）獨立掛載，並支援選填 <code>output_format</code>（<code>text</code>／<code>jsonl</code>／<code>json</code>）。",
 
         "mcp.browser_tag": "CDP 自動化",
         "mcp.browser_desc":
@@ -406,6 +443,9 @@ window.PA_I18N = {
         "mcp.mysql_desc": "MySQL / MariaDB 結構檢索、複寫與伺服器狀態巡檢，強制單一唯讀查詢與憑證安全詢問。",
         "mcp.mssql_tag": "SQL Server",
         "mcp.mssql_desc": "Microsoft SQL Server DMV 效能診斷、缺失索引分析、備份／AG 狀態巡檢與唯讀查詢。",
+        "mcp.mongodb_tag": "MongoDB 唯讀",
+        "mcp.mongodb_desc":
+            "MongoDB 唯讀 find／aggregate 查詢、執行計畫、索引使用率與複寫集／分片健康診斷，支援多節點與 Atlas SRV。",
         "mcp.memory_tag": "跨會話記憶",
         "mcp.memory_desc": "基於本機 JSON 與工作區隔離的長期記憶檢索與事實管理，不佔用固定系統提示詞預算。",
         "mcp.rhel_tag": "SSH 唯讀巡檢",
@@ -461,10 +501,16 @@ window.PA_I18N = {
         "step.1_desc":
             "任選上方一種安裝方式，確保終端機可使用 <code>pocket</code>（或可攜目錄內 <code>pocket.bat</code>）。",
         "step.2_title": "執行 pocket setup",
-        "step.2_desc": "互動式精靈引導選擇語系、登入 ChatGPT OAuth／Gemini 或填入 API Key、配置預設模型或 Auto-Route。",
+        "step.2_desc":
+            "互動式精靈引導選擇語系、登入 4 軌 OAuth（ChatGPT／Copilot／Gemini）或填入 API Key、配置預設模型或 Auto-Route。",
         "step.3_title": "輸入 pocket 開工",
         "step.3_desc":
             "立即進入互動對話面板，支援 <code>@檔名</code>、<code>Alt+V</code> 剪貼簿截圖貼上、<code>/bg</code> 背景研究與 MCP 工具。",
+
+        "headless.title": "CI/CD 非互動無頭執行模式（pocket run）",
+        "headless.badge": "結束碼 0 / 1 / 2",
+        "headless.desc":
+            "直接透過管線將 diff 或日誌交給單輪自動化任務，支援 <code>--json</code> 報告、零依賴 <code>--json-schema</code> 驗證（不符時自動重試）與明確結束碼（<code>0</code> 成功、<code>1</code> 失敗、<code>2</code> 確認閘道攔截）。",
 
         "footer.copy":
             "<strong>PocketAgent</strong> · Released under the MIT License · 請於授權且受控環境中使用並審慎核對確認提示",

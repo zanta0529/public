@@ -3,10 +3,10 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>PocketAgent — Local AI Engineering Agent CLI with Zero API Key OAuth &amp; Dual-Model Routing</title>
+        <title>PocketAgent — Local AI Engineering Agent CLI with 4-Track No-Key OAuth &amp; Dual-Model Routing</title>
         <meta
             name="description"
-            content="PocketAgent is a local-first Python AI agent CLI featuring ChatGPT Plus/Pro OAuth PKCE (no API key needed), 13+ model providers, Auto-Route dual-model routing, multi-agent orchestration, and zero-pollution governance."
+            content="PocketAgent is a local-first Python AI agent CLI featuring 4-track no-key OAuth (ChatGPT, Sign in with ChatGPT, GitHub Copilot, Gemini), 16 model providers, Auto-Route dual-model routing, Windows win-low-il & Docker sandboxes, headless pocket run CI mode, and 10 bundled MCP servers."
         />
         <link rel="stylesheet" href="styles.css" />
         <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -128,12 +128,59 @@
                         <h1 data-i18n-html="hero.title"></h1>
                         <p class="hero-sub" data-i18n-html="hero.sub"></p>
 
-                        <div class="hero-quick-cmd">
-                            <span class="cmd-prompt">$</span>
-                            <code id="hero-cmd">uv tool install git+https://github.com/zanta0529/pocket-agent</code>
-                            <button class="copy-btn" type="button" data-copy-target="hero-cmd" data-i18n="ui.copy">
-                                Copy
-                            </button>
+                        <div class="hero-cmd-wrap">
+                            <div
+                                class="hero-cmd-tabs"
+                                role="group"
+                                aria-label="Quick install platform"
+                                data-i18n-aria="hero.cmd_aria"
+                            >
+                                <button
+                                    class="hero-cmd-tab active"
+                                    type="button"
+                                    data-hero-cmd="win-ps"
+                                    aria-pressed="true"
+                                    data-i18n="hero.cmd_ps"
+                                >
+                                    Windows (PS)
+                                </button>
+                                <button
+                                    class="hero-cmd-tab"
+                                    type="button"
+                                    data-hero-cmd="win-cmd"
+                                    aria-pressed="false"
+                                    data-i18n="hero.cmd_cmd"
+                                >
+                                    Enterprise CMD
+                                </button>
+                                <button
+                                    class="hero-cmd-tab"
+                                    type="button"
+                                    data-hero-cmd="posix"
+                                    aria-pressed="false"
+                                    data-i18n="hero.cmd_posix"
+                                >
+                                    Linux / macOS
+                                </button>
+                                <button
+                                    class="hero-cmd-tab"
+                                    type="button"
+                                    data-hero-cmd="uv"
+                                    aria-pressed="false"
+                                    data-i18n="hero.cmd_uv"
+                                >
+                                    uv (Git)
+                                </button>
+                            </div>
+                            <div class="hero-quick-cmd">
+                                <span id="hero-cmd-prompt" class="cmd-prompt">PS&gt;</span>
+                                <code id="hero-cmd"
+                                    >irm https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.ps1 | iex</code
+                                >
+                                <button class="copy-btn" type="button" data-copy-target="hero-cmd" data-i18n="ui.copy">
+                                    Copy
+                                </button>
+                            </div>
                         </div>
 
                         <div class="hero-cta">
@@ -215,10 +262,10 @@
                             <h3 data-i18n="feat.1_title"></h3>
                             <p data-i18n-html="feat.1_desc"></p>
                             <div class="bento-tags">
-                                <span class="mini-tag">ChatGPT OAuth</span>
-                                <span class="mini-tag">Gemini</span>
+                                <span class="mini-tag">4× OAuth (No Key)</span>
+                                <span class="mini-tag">16 Providers</span>
                                 <span class="mini-tag">Ollama</span>
-                                <span class="mini-tag">/model</span>
+                                <span class="mini-tag">/tune</span>
                             </div>
                         </article>
 
@@ -240,8 +287,8 @@
                             <div class="bento-tags">
                                 <span class="mini-tag">/parallel</span>
                                 <span class="mini-tag">/bg &amp; /jobs</span>
-                                <span class="mini-tag">/schedule</span>
-                                <span class="mini-tag">/goal</span>
+                                <span class="mini-tag">/rewind &amp; /fork</span>
+                                <span class="mini-tag">/pr · /ci</span>
                             </div>
                         </article>
 
@@ -250,9 +297,10 @@
                             <h3 data-i18n="feat.4_title"></h3>
                             <p data-i18n-html="feat.4_desc"></p>
                             <div class="bento-tags">
+                                <span class="mini-tag">win-low-il</span>
+                                <span class="mini-tag">Docker</span>
+                                <span class="mini-tag">edit_policy</span>
                                 <span class="mini-tag">OS Keyring / JWE</span>
-                                <span class="mini-tag">/undo</span>
-                                <span class="mini-tag">USE_SANDBOX=docker</span>
                             </div>
                         </article>
 
@@ -261,9 +309,10 @@
                             <h3 data-i18n="feat.5_title"></h3>
                             <p data-i18n-html="feat.5_desc"></p>
                             <div class="bento-tags">
-                                <span class="mini-tag">MCP Lazy Load</span>
+                                <span class="mini-tag">10 MCPs (Lazy)</span>
+                                <span class="mini-tag">--standalone</span>
                                 <span class="mini-tag">DOCX / PDF / PPTX</span>
-                                <span class="mini-tag">/cs FTS5</span>
+                                <span class="mini-tag">FTS5 · Repo Map</span>
                             </div>
                         </article>
 
@@ -272,9 +321,9 @@
                             <h3 data-i18n="feat.6_title"></h3>
                             <p data-i18n-html="feat.6_desc"></p>
                             <div class="bento-tags">
+                                <span class="mini-tag">pocket run</span>
+                                <span class="mini-tag">--json-schema</span>
                                 <span class="mini-tag">SKILL.md</span>
-                                <span class="mini-tag">/learn</span>
-                                <span class="mini-tag">AGENTS.md</span>
                                 <span class="mini-tag">Hooks</span>
                             </div>
                         </article>
@@ -628,8 +677,8 @@
                                         CLI Frontend (Rich · prompt_toolkit · Slash Commands)
                                     </text>
                                     <text x="40" y="62" fill="#94a3b8" font-size="11" data-i18n="svg.cli_sub">
-                                        /model · /reasoning · /bg · /jobs · /schedule · /goal · /undo · Zero-Token
-                                        /&lt;name&gt; routing
+                                        /model · /tune · /bg · /schedule · /rewind · /share · /pr · Zero-Token
+                                        /&lt;name&gt;
                                     </text>
 
                                     <rect
@@ -678,10 +727,10 @@
                                         LLM Engine Adapters (EngineFactory)
                                     </text>
                                     <text x="40" y="213" fill="#ddd6fe" font-size="11" data-i18n="svg.eng_l1">
-                                        ChatGPT OAuth PKCE · Gemini · OpenRouter · Azure
+                                        ChatGPT / SIWC / Copilot / Gemini OAuth · OpenCode · OpenRouter
                                     </text>
                                     <text x="40" y="232" fill="#ddd6fe" font-size="11" data-i18n="svg.eng_l2">
-                                        Cerebras · Groq · SambaNova · Mistral · Ollama (&lt;think&gt;)
+                                        Azure · Cerebras · Groq · SambaNova · Mistral · Ollama (&lt;think&gt;)
                                     </text>
 
                                     <rect
@@ -702,13 +751,13 @@
                                         font-weight="700"
                                         data-i18n="svg.sec_title"
                                     >
-                                        Tools, MCP &amp; Security Governance (Default-Deny)
+                                        Tools, MCP &amp; Enterprise Governance (win-low-il · Default-Deny)
                                     </text>
                                     <text x="518" y="213" fill="#a7f3d0" font-size="11" data-i18n="svg.sec_l1">
-                                        Built-in FS / Shell / FTS5 / Doc / Image + 9 Bundled MCP Servers
+                                        Built-in FS / Shell / FTS5 / Repo Map / Doc + 10 Bundled MCP Servers
                                     </text>
                                     <text x="518" y="232" fill="#6ee7b7" font-size="11" data-i18n="svg.sec_l2">
-                                        OS Keyring / JWE Vault · HMAC-SHA256 Sessions · ~/.pocket-agent/ Sandbox
+                                        OS Keyring / JWE · edit_policy &amp; Taint Guard · ~/.pocket-agent/
                                     </text>
                                 </svg>
                             </div>
@@ -769,7 +818,7 @@
                             <div class="shot-stage">
                                 <img
                                     src="assets/feature-setup-providers.png"
-                                    alt="pocket setup wizard showing the 13 built-in model providers"
+                                    alt="pocket setup wizard showing the 16 built-in model providers"
                                     data-i18n-alt="show.p1_alt"
                                 />
                                 <div class="shot-placeholder">
@@ -846,26 +895,26 @@
                         </div>
                     </div>
 
-                    <div class="showcase-thumbs" aria-label="Screenshot slots">
+                    <div class="showcase-thumbs" aria-label="Feature preview shortcuts">
                         <button class="thumb-item active" type="button" data-shot-tab="setup">
                             <strong data-i18n="show.th_1">1. Provider Setup Wizard</strong>
-                            <code>assets/feature-setup-providers.png</code>
+                            <span data-i18n="show.th_1_sub">16 providers &amp; locale wizard</span>
                         </button>
                         <button class="thumb-item" type="button" data-shot-tab="autoroute">
                             <strong data-i18n="show.th_2">2. Auto-Route Setup</strong>
-                            <code>assets/feature-auto-route.png</code>
+                            <span data-i18n="show.th_2_sub">Planner → Executor &amp; reasoning</span>
                         </button>
                         <button class="thumb-item" type="button" data-shot-tab="bg">
                             <strong data-i18n="show.th_3">3. Background /bg</strong>
-                            <code>assets/feature-bg-subagents.png</code>
+                            <span data-i18n="show.th_3_sub">Read-only jobs &amp; live status bar</span>
                         </button>
                         <button class="thumb-item" type="button" data-shot-tab="slash">
                             <strong data-i18n="show.th_4">4. Slash Auto-Complete</strong>
-                            <code>assets/feature-slash-skills.png</code>
+                            <span data-i18n="show.th_4_sub">Commands, macros &amp; SKILL.md</span>
                         </button>
                         <button class="thumb-item" type="button" data-shot-tab="security">
                             <strong data-i18n="show.th_5">5. Confirm Gate</strong>
-                            <code>assets/feature-security-confirm.png</code>
+                            <span data-i18n="show.th_5_sub">Tiered edit_policy &amp; shell gate</span>
                         </button>
                     </div>
                 </div>
@@ -876,7 +925,7 @@
                 <div class="container">
                     <div class="section-header">
                         <span class="section-eyebrow" data-i18n="eco.eyebrow">Ecosystem</span>
-                        <h2 data-i18n="eco.title">13 Model Providers × 9 Bundled MCP Servers</h2>
+                        <h2 data-i18n="eco.title">16 Model Providers × 10 Bundled MCP Servers</h2>
                         <p data-i18n="eco.sub">
                             From frontier cloud reasoning to air-gapped local inference, from database inspection to
                             remote host diagnostics—all in one CLI.
@@ -887,10 +936,20 @@
                         <span class="provider-pill" data-i18n-html="eco.p_chatgpt"
                             >ChatGPT Plus / Pro <small>OAuth · No Key</small></span
                         >
+                        <span class="provider-pill" data-i18n-html="eco.p_siwc"
+                            >Sign in with ChatGPT <small>OAuth · No Key</small></span
+                        >
+                        <span class="provider-pill">OpenAI API</span>
+                        <span class="provider-pill" data-i18n-html="eco.p_copilot"
+                            >GitHub Copilot <small>OAuth Device · No Key</small></span
+                        >
                         <span class="provider-pill" data-i18n-html="eco.p_gemini"
                             >Google Gemini <small>OAuth / Key</small></span
                         >
                         <span class="provider-pill">OpenRouter</span>
+                        <span class="provider-pill" data-i18n-html="eco.p_opencode"
+                            >OpenCode <small>Console / Go</small></span
+                        >
                         <span class="provider-pill">Azure OpenAI / AI Foundry</span>
                         <span class="provider-pill">Cerebras Cloud</span>
                         <span class="provider-pill">Groq Cloud</span>
@@ -958,6 +1017,16 @@
                         </div>
                         <div class="mcp-card">
                             <div class="mcp-card-top">
+                                <code>mongodb_mcp.py</code>
+                                <span class="mcp-badge" data-i18n="mcp.mongodb_tag">MongoDB</span>
+                            </div>
+                            <p data-i18n="mcp.mongodb_desc">
+                                Read-only MongoDB find/aggregate queries, explain plans, index usage, and
+                                replica/sharding health checks.
+                            </p>
+                        </div>
+                        <div class="mcp-card">
+                            <div class="mcp-card-top">
                                 <code>memory_mcp.py</code>
                                 <span class="mcp-badge" data-i18n="mcp.memory_tag">Cross-Session Memory</span>
                             </div>
@@ -997,6 +1066,12 @@
                             </p>
                         </div>
                     </div>
+                    <p class="ecosystem-footnote" data-i18n-html="eco.footnote">
+                        💡 All four database MCP servers (<code>sqlite</code>, <code>mysql</code>, <code>mssql</code>,
+                        <code>mongodb</code>) support <code>--standalone</code> mode for external MCP clients (such as
+                        Claude Desktop or Antigravity) and optional <code>output_format</code> (<code>text</code> /
+                        <code>jsonl</code> / <code>json</code>).
+                    </p>
                 </div>
             </section>
 
@@ -1208,8 +1283,8 @@ curl -fsSL https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_s
                             <span class="step-num">2</span>
                             <h4 data-i18n="step.2_title">Run pocket setup</h4>
                             <p data-i18n="step.2_desc">
-                                The interactive wizard configures your language, ChatGPT OAuth / Gemini / API keys, and
-                                default model or Auto-Route.
+                                The interactive wizard configures your language, 4-track OAuth (ChatGPT / Copilot /
+                                Gemini) or API keys, and default model or Auto-Route.
                             </p>
                         </div>
                         <div class="step-card">
@@ -1219,6 +1294,29 @@ curl -fsSL https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_s
                                 Start chatting right away with <code>@filename</code> references,
                                 <code>Alt+V</code> screenshot paste, <code>/bg</code> research, and MCP tools.
                             </p>
+                        </div>
+                    </div>
+
+                    <div class="headless-card">
+                        <div class="headless-head">
+                            <h4 data-i18n="headless.title">Non-Interactive Headless Mode for CI/CD (pocket run)</h4>
+                            <span class="headless-badge" data-i18n="headless.badge">Exit Codes 0 / 1 / 2</span>
+                        </div>
+                        <p class="headless-desc" data-i18n-html="headless.desc">
+                            Pipe diffs or logs straight into single-turn automation with <code>--json</code> reports,
+                            zero-dependency <code>--json-schema</code> validation (auto-retry on mismatch), and explicit
+                            exit codes (<code>0</code> ok, <code>1</code> error, <code>2</code> confirmation gate).
+                        </p>
+                        <div class="code-block">
+                            <pre id="cmd-headless">git diff | pocket run "Review this diff for risks" --json-schema schema.json</pre>
+                            <button
+                                class="copy-btn"
+                                type="button"
+                                data-copy-target="cmd-headless"
+                                data-i18n="ui.copy"
+                            >
+                                Copy
+                            </button>
                         </div>
                     </div>
                 </div>

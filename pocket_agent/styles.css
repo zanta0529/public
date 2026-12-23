@@ -341,6 +341,44 @@ pre {
     color: var(--text-muted);
 }
 
+.hero-cmd-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    margin-bottom: 24px;
+}
+
+.hero-cmd-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.hero-cmd-tab {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.hero-cmd-tab:hover {
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+}
+
+.hero-cmd-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
 .hero-quick-cmd {
     display: inline-flex;
     align-items: center;
@@ -351,7 +389,6 @@ pre {
     background: var(--surface-code);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-md);
-    margin-bottom: 24px;
 }
 
 .hero-quick-cmd code {
@@ -795,10 +832,12 @@ pre {
     margin-bottom: 4px;
 }
 
+.thumb-item span,
 .thumb-item code {
-    font-size: 0.72rem;
+    display: block;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    word-break: break-all;
+    line-height: 1.4;
 }
 
 /* ── Providers & MCP Matrix ── */
@@ -828,7 +867,7 @@ pre {
 
 .mcp-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
 
@@ -864,6 +903,13 @@ pre {
 
 .mcp-card p {
     margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.ecosystem-footnote {
+    margin: 20px 0 0;
+    text-align: center;
     font-size: 0.88rem;
     color: var(--text-muted);
 }
@@ -993,6 +1039,51 @@ pre {
     margin: 0;
     font-size: 0.88rem;
     color: var(--text-muted);
+}
+
+/* ── Headless CI/CD Callout ── */
+.headless-card {
+    margin-top: 20px;
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+}
+
+.headless-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.headless-head h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-strong);
+}
+
+.headless-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.headless-desc {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.headless-card .code-block {
+    margin-bottom: 0;
 }
 
 /* ── Footer ── */

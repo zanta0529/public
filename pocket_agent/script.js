@@ -189,6 +189,51 @@
         document.body.removeChild(area);
     }
 
+    function initHeroCmdTabs() {
+        const HERO_CMDS = {
+            "win-ps": {
+                prompt: "PS>",
+                cmd: "irm https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.ps1 | iex",
+            },
+            "win-cmd": {
+                prompt: "C:\\>",
+                cmd: "curl -fsSLO https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.cmd && install.cmd",
+            },
+            posix: {
+                prompt: "$",
+                cmd: "curl -fsSL https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.sh | sh",
+            },
+            uv: {
+                prompt: "$",
+                cmd: "uv tool install git+https://github.com/zanta0529/pocket-agent",
+            },
+        };
+
+        const tabs = document.querySelectorAll(".hero-cmd-tab[data-hero-cmd]");
+        const promptEl = document.getElementById("hero-cmd-prompt");
+        const cmdEl = document.getElementById("hero-cmd");
+        if (!tabs.length || !promptEl || !cmdEl) {
+            return;
+        }
+
+        tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                const key = tab.getAttribute("data-hero-cmd");
+                const entry = key ? HERO_CMDS[key] : null;
+                if (!entry) {
+                    return;
+                }
+                tabs.forEach(function (t) {
+                    const active = t === tab;
+                    t.classList.toggle("active", active);
+                    t.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+                promptEl.textContent = entry.prompt;
+                cmdEl.textContent = entry.cmd;
+            });
+        });
+    }
+
     function initCopyButtons() {
         document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
             btn.addEventListener("click", function () {
@@ -326,6 +371,7 @@
         initTheme();
         initMobileNav();
         initCopyButtons();
+        initHeroCmdTabs();
         initInstallTabs();
         initShowcaseTabs();
         initScreenshotStagesAndLightbox();
