@@ -342,12 +342,12 @@ pre {
 }
 
 .hero-cmd-wrap {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    max-width: 100%;
-    margin-bottom: 24px;
+    width: 100%;
+    margin: 0 auto 24px;
 }
 
 .hero-cmd-tabs {
@@ -393,9 +393,11 @@ pre {
 
 .hero-quick-cmd code {
     color: #e2e8f0;
-    font-size: 0.88rem;
-    overflow-x: auto;
-    white-space: nowrap;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
 }
 
 .cmd-prompt {
@@ -756,6 +758,29 @@ pre {
     background: #070b13;
     border: 1px solid rgba(148, 163, 184, 0.15);
     padding: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.svg-wrap::-webkit-scrollbar,
+.code-block pre::-webkit-scrollbar {
+    height: 6px;
+}
+
+.svg-wrap::-webkit-scrollbar-track,
+.code-block pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.svg-wrap::-webkit-scrollbar-thumb,
+.code-block pre::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+}
+
+.svg-wrap::-webkit-scrollbar-thumb:hover,
+.code-block pre::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
 }
 
 .svg-wrap svg {
@@ -988,6 +1013,8 @@ pre {
     font-size: 0.88rem;
     overflow-x: auto;
     white-space: pre;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
 }
 
 .install-note {

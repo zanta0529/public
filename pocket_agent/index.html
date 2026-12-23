@@ -127,73 +127,71 @@
                         </div>
                         <h1 data-i18n-html="hero.title"></h1>
                         <p class="hero-sub" data-i18n-html="hero.sub"></p>
+                    </div>
 
-                        <div class="hero-cmd-wrap">
-                            <div
-                                class="hero-cmd-tabs"
-                                role="group"
-                                aria-label="Quick install platform"
-                                data-i18n-aria="hero.cmd_aria"
+                    <div class="hero-cmd-wrap">
+                        <div
+                            class="hero-cmd-tabs"
+                            role="group"
+                            aria-label="Quick install platform"
+                            data-i18n-aria="hero.cmd_aria"
+                        >
+                            <button
+                                class="hero-cmd-tab active"
+                                type="button"
+                                data-hero-cmd="win-ps"
+                                aria-pressed="true"
+                                data-i18n="hero.cmd_ps"
                             >
-                                <button
-                                    class="hero-cmd-tab active"
-                                    type="button"
-                                    data-hero-cmd="win-ps"
-                                    aria-pressed="true"
-                                    data-i18n="hero.cmd_ps"
-                                >
-                                    Windows (PS)
-                                </button>
-                                <button
-                                    class="hero-cmd-tab"
-                                    type="button"
-                                    data-hero-cmd="win-cmd"
-                                    aria-pressed="false"
-                                    data-i18n="hero.cmd_cmd"
-                                >
-                                    Enterprise CMD
-                                </button>
-                                <button
-                                    class="hero-cmd-tab"
-                                    type="button"
-                                    data-hero-cmd="posix"
-                                    aria-pressed="false"
-                                    data-i18n="hero.cmd_posix"
-                                >
-                                    Linux / macOS
-                                </button>
-                                <button
-                                    class="hero-cmd-tab"
-                                    type="button"
-                                    data-hero-cmd="uv"
-                                    aria-pressed="false"
-                                    data-i18n="hero.cmd_uv"
-                                >
-                                    uv (Git)
-                                </button>
-                            </div>
-                            <div class="hero-quick-cmd">
-                                <span id="hero-cmd-prompt" class="cmd-prompt">PS&gt;</span>
-                                <code id="hero-cmd"
-                                    >irm https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.ps1 | iex</code
-                                >
-                                <button class="copy-btn" type="button" data-copy-target="hero-cmd" data-i18n="ui.copy">
-                                    Copy
-                                </button>
-                            </div>
+                                Windows (PS)
+                            </button>
+                            <button
+                                class="hero-cmd-tab"
+                                type="button"
+                                data-hero-cmd="win-cmd"
+                                aria-pressed="false"
+                                data-i18n="hero.cmd_cmd"
+                            >
+                                Enterprise CMD
+                            </button>
+                            <button
+                                class="hero-cmd-tab"
+                                type="button"
+                                data-hero-cmd="posix"
+                                aria-pressed="false"
+                                data-i18n="hero.cmd_posix"
+                            >
+                                Linux / macOS
+                            </button>
+                            <button
+                                class="hero-cmd-tab"
+                                type="button"
+                                data-hero-cmd="uv"
+                                aria-pressed="false"
+                                data-i18n="hero.cmd_uv"
+                            >
+                                uv (Git)
+                            </button>
                         </div>
+                        <div class="hero-quick-cmd">
+                            <span id="hero-cmd-prompt" class="cmd-prompt">PS&gt;</span>
+                            <code id="hero-cmd">irm https://raw.githubusercontent.com/zanta0529/pocket-agent/main/build_scripts/install.ps1 | iex</code>
+                            <button class="copy-btn" type="button" data-copy-target="hero-cmd" data-i18n="ui.copy">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
 
-                        <div class="hero-cta">
-                            <a class="btn btn-primary" href="#install" data-i18n="hero.cta_install"></a>
-                            <a
-                                class="btn btn-secondary"
-                                href="https://github.com/zanta0529/pocket-agent"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-i18n="hero.cta_github"
-                            >
-                            </a>
-                        </div>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="#install" data-i18n="hero.cta_install"></a>
+                        <a
+                            class="btn btn-secondary"
+                            href="https://github.com/zanta0529/pocket-agent"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-i18n="hero.cta_github"
+                        >
+                        </a>
                     </div>
 
                     <div class="terminal-frame">
