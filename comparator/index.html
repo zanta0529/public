@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';"
@@ -18,88 +18,178 @@
       rel="stylesheet"
     />
     <title>單位比價</title>
-    <script type="module" crossorigin src="/public/comparator/assets/index-6Cmizu_K.js"></script>
-    <link rel="stylesheet" crossorigin href="/public/comparator/assets/index-DLirSfaC.css">
+    <script type="module" crossorigin src="/public/comparator/assets/index-BHai212O.js"></script>
+    <link rel="stylesheet" crossorigin href="/public/comparator/assets/index-Cesq1Vvi.css">
   <link rel="manifest" href="/public/comparator/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/public/comparator/registerSW.js"></script></head>
   <body>
     <div id="app">
-      <header>
-        <h1>商品單位價格比較</h1>
+      <header class="app-header">
+        <h1>單位比價</h1>
+        <div class="header-actions">
+          <button type="button" id="resetBtn" class="header-reset-btn" title="清空所有欄位" aria-label="清空所有欄位">
+            清除
+          </button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="切換主題" aria-label="切換主題">🌙</button>
+        </div>
       </header>
 
-      <div class="container">
-        <div class="comparator-grid">
-          <div class="card" id="cardA">
-            <h2><span class="card-badge">A</span>商品 A</h2>
-            <div class="input-group">
-              <label for="priceA">價格 (Price)</label>
-              <input type="number" inputmode="decimal" id="priceA" placeholder="例如：100" autocomplete="off" />
-            </div>
-            <div class="input-group">
-              <label for="unitA">單位數量與類別</label>
-              <div class="unit-input-container">
-                <input type="number" inputmode="decimal" id="unitA" placeholder="例如：500" autocomplete="off" />
-                <select id="unitTypeA" aria-label="商品 A 單位類別">
-                  <option value="g">公克 (g)</option>
-                  <option value="kg">公斤 (kg)</option>
-                  <option value="ml">毫升 (ml)</option>
-                  <option value="L">公升 (L)</option>
-                  <option value="pcs">個 / 入 (pcs)</option>
-                </select>
-              </div>
-            </div>
-            <div class="result-group">
-              <label>單位價格</label>
-              <div class="result-display">
-                <span class="result-icon" id="iconA"></span>
-                <div class="result-output" id="resultA">--</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="vs-badge" aria-hidden="true">
-            <span>VS</span>
-          </div>
-
-          <div class="card" id="cardB">
-            <h2><span class="card-badge">B</span>商品 B</h2>
-            <div class="input-group">
-              <label for="priceB">價格 (Price)</label>
-              <input type="number" inputmode="decimal" id="priceB" placeholder="例如：150" autocomplete="off" />
-            </div>
-            <div class="input-group">
-              <label for="unitB">單位數量與類別</label>
-              <div class="unit-input-container">
-                <input type="number" inputmode="decimal" id="unitB" placeholder="例如：800" autocomplete="off" />
-                <select id="unitTypeB" aria-label="商品 B 單位類別">
-                  <option value="g">公克 (g)</option>
-                  <option value="kg">公斤 (kg)</option>
-                  <option value="ml">毫升 (ml)</option>
-                  <option value="L">公升 (L)</option>
-                  <option value="pcs">個 / 入 (pcs)</option>
-                </select>
-              </div>
-            </div>
-            <div class="result-group">
-              <label>單位價格</label>
-              <div class="result-display">
-                <span class="result-icon" id="iconB"></span>
-                <div class="result-output" id="resultB">--</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button id="resetBtn" title="清空所有欄位">清除</button>
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="比較類別">
+        <button type="button" class="category-tab active" role="tab" data-category="weight" aria-selected="true">
+          重量 <span class="tab-unit">g / kg</span>
+        </button>
+        <button type="button" class="category-tab" role="tab" data-category="volume" aria-selected="false">
+          容積 <span class="tab-unit">ml / L</span>
+        </button>
+        <button type="button" class="category-tab" role="tab" data-category="quantity" aria-selected="false">
+          數量 <span class="tab-unit">個 / 入</span>
+        </button>
       </div>
 
+      <main class="container">
+        <div class="comparator-grid">
+          <section class="card" id="cardA" aria-label="商品 A">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-badge">A</span>
+                <h2>商品 A</h2>
+                <span class="status-pill" id="badgeA" aria-live="polite"></span>
+              </div>
+              <div class="card-header-right">
+                <div class="card-result" aria-live="polite">
+                  <span class="result-icon" id="iconA" aria-hidden="true"></span>
+                  <span class="result-output" id="resultA">--</span>
+                  <span class="result-unit" id="resultUnitA"></span>
+                </div>
+                <button
+                  type="button"
+                  class="card-clear-btn"
+                  id="clearA"
+                  data-clear-card="A"
+                  title="清除商品 A"
+                  aria-label="清除商品 A"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div class="card-subresult" id="subResultA" aria-live="polite"></div>
+
+            <div class="card-inputs">
+              <div class="input-group price-group">
+                <label for="priceA">價格</label>
+                <div class="input-wrapper has-prefix">
+                  <span class="input-prefix" aria-hidden="true">$</span>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    enterkeyhint="next"
+                    min="0"
+                    step="any"
+                    id="priceA"
+                    placeholder="0"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="input-group unit-group">
+                <label for="unitA">容量 / 數量</label>
+                <div class="unit-input-container">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    enterkeyhint="next"
+                    min="0"
+                    step="any"
+                    id="unitA"
+                    placeholder="0"
+                    autocomplete="off"
+                  />
+                  <div class="unit-toggle" id="unitSwitchA" data-card="A" role="group" aria-label="商品 A 單位">
+                    <button type="button" class="unit-btn active" data-unit="g" aria-pressed="true">g</button>
+                    <button type="button" class="unit-btn" data-unit="kg" aria-pressed="false">kg</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="cardB" aria-label="商品 B">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-badge">B</span>
+                <h2>商品 B</h2>
+                <span class="status-pill" id="badgeB" aria-live="polite"></span>
+              </div>
+              <div class="card-header-right">
+                <div class="card-result" aria-live="polite">
+                  <span class="result-icon" id="iconB" aria-hidden="true"></span>
+                  <span class="result-output" id="resultB">--</span>
+                  <span class="result-unit" id="resultUnitB"></span>
+                </div>
+                <button
+                  type="button"
+                  class="card-clear-btn"
+                  id="clearB"
+                  data-clear-card="B"
+                  title="清除商品 B"
+                  aria-label="清除商品 B"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div class="card-subresult" id="subResultB" aria-live="polite"></div>
+
+            <div class="card-inputs">
+              <div class="input-group price-group">
+                <label for="priceB">價格</label>
+                <div class="input-wrapper has-prefix">
+                  <span class="input-prefix" aria-hidden="true">$</span>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    enterkeyhint="next"
+                    min="0"
+                    step="any"
+                    id="priceB"
+                    placeholder="0"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="input-group unit-group">
+                <label for="unitB">容量 / 數量</label>
+                <div class="unit-input-container">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    enterkeyhint="done"
+                    min="0"
+                    step="any"
+                    id="unitB"
+                    placeholder="0"
+                    autocomplete="off"
+                  />
+                  <div class="unit-toggle" id="unitSwitchB" data-card="B" role="group" aria-label="商品 B 單位">
+                    <button type="button" class="unit-btn active" data-unit="g" aria-pressed="true">g</button>
+                    <button type="button" class="unit-btn" data-unit="kg" aria-pressed="false">kg</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
       <footer>
-        <p>
-          &copy; <span id="currentYear"></span> Zanta's Utilities
-          <button id="themeToggleBtn" title="切換主題">🌙</button>
-        </p>
+        <p>&copy; <span id="currentYear"></span> Zanta's Utilities</p>
       </footer>
 
-      <div id="toast"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
     </div>
   </body>
 </html>
