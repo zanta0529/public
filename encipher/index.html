@@ -8,14 +8,14 @@
     <meta name="theme-color" id="themeColorMeta" content="#0b0f19" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Encipher" />
     <title>Encipher v4.2 - JWE 進階加密、解密器</title>
     <link rel="icon" href="/public/encipher/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/public/encipher/logo.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/public/encipher/apple-touch-icon-180x180.png" />
-    <script type="module" crossorigin src="/public/encipher/assets/index-W52fgV3n.js"></script>
-    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-B_kRE9gO.css">
+    <script type="module" crossorigin src="/public/encipher/assets/index-B1VXZgrm.js"></script>
+    <link rel="stylesheet" crossorigin href="/public/encipher/assets/index-DOKK7H0a.css">
   <link rel="manifest" href="/public/encipher/manifest.webmanifest"></head>
   <body>
 
@@ -108,7 +108,14 @@
 
       <main class="main-content">
         <!-- PWA 新版本更新提示橫幅 -->
-        <div id="pwa-update-banner" class="pwa-update-banner" role="region" aria-label="應用程式更新通知" hidden>
+        <div
+          id="pwa-update-banner"
+          class="pwa-update-banner"
+          role="region"
+          aria-label="應用程式更新通知"
+          aria-live="polite"
+          hidden
+        >
           <span class="pwa-update-text">發現新版本，可立即重新載入以套用更新。</span>
           <div class="pwa-update-actions">
             <button id="pwaUpdateBtn" type="button" class="primary-btn btn-xs">立即更新</button>
