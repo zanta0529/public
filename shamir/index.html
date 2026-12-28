@@ -9,18 +9,26 @@
     />
     <link rel="icon" href="/public/shamir/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/public/shamir/logo.svg" />
-    <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#1a1b1e" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="SSS Tool" />
     <title>Shamir's Secret Sharing</title>
-    <script type="module" crossorigin src="/public/shamir/assets/index-rXKDeDb6.js"></script>
+    <script type="module" crossorigin src="/public/shamir/assets/index-CA8cA1NK.js"></script>
     <link rel="stylesheet" crossorigin href="/public/shamir/assets/index-BVksO6e1.css">
   <link rel="manifest" href="/public/shamir/manifest.webmanifest"></head>
   <body>
     <div class="container">
       <h1>Shamir's Secret Sharing v1.2</h1>
+      <p id="pwaStatus" role="status" aria-live="polite"></p>
+      <div id="pwaUpdate" hidden>
+        <p id="pwaMessage" role="status"></p>
+        <div class="button-group">
+          <button id="pwaLater" class="secondary" type="button">稍後再說</button>
+          <button id="pwaApply" type="button">套用新版</button>
+        </div>
+      </div>
+      <button id="pwaResume" class="secondary" type="button" hidden>查看更新</button>
 
       <div class="accordion-container">
         <div class="accordion-item">
